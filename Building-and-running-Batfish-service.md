@@ -1,7 +1,7 @@
 
 Batfish is structured as a service that may be hosted locally or on a remote machine. The service can be accessed via RESTful APIs using any client language. Java and Python clients are included in the repository.
 
-This page provides instructions on installing and running the service. Go here or here for instructions on Java and Python clients. 
+This page provides instructions on installing and running the service. Go [here] (https://github.com/arifogel/batfish/wiki/Java-client) for instructions on the Java client, and [here] (https://github.com/arifogel/batfish/wiki/Python-client) for the Python client. 
 
 Except where otherwise noted, everything in this repository is provided under the terms of the Apache 2.0 License.
 
@@ -46,6 +46,8 @@ Except where otherwise noted, everything in this repository is provided under th
   - allinone -runclient false
 
   Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
+  
+  The service will create a folder called 'containers' where it stored the submitted configurations as well as analysis output.
 
 7. Explore using a client
 
