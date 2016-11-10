@@ -1,11 +1,9 @@
-##Instructions for building and running Batfish
+
+Batfish is structured as a service that may be hosted locally or on a remote machine. The service can be accessed via RESTful APIs using any client language. Java and Python clients are included in the repository.
+
+This page provides instructions on installing and running the service. Go here or here for instructions on Java and Python clients. 
 
 Except where otherwise noted, everything in this repository is provided under the terms of the Apache 2.0 License.
-
-[Project homepage] (http://www.batfish.org)
-
-[Project sources] (http://github.com/arifogel/batfish)
-
 
 ######Cygwin: Read README.CYGWIN before continuing
 ######OSX: Read README.OSX before continuing
@@ -15,9 +13,6 @@ Except where otherwise noted, everything in this repository is provided under th
   - Java 8 JDK
   - python
   - z3 (instructions below)
-
-####Optional
-   [JProfiler - a Java profiler] (http://www.ej-technologies.com/products/jprofiler/overview.html)
 
 ### Installation steps
 
@@ -47,13 +42,11 @@ Except where otherwise noted, everything in this repository is provided under th
 5. Run tests from the root of the batfish repository
   - allinone -cmdfile tests/commands
 
-6. Run the batfish service locally
-  - allinone -runmode interactive
+6. Run the batfish service
+  - allinone -runclient false
 
-    This command also brings up an interactive prompt for the Java client.
+  Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
 
 7. Explore using a client
-   - See demo-java/commands for the Java client
-   - See demo-python/commands.py for the python client
 
-     These files operate on example configurations in the test_rigs folder.
+   Once the service is up and running, you can use either the Java client or Python scripts to analyze your configurations. 
