@@ -10,12 +10,14 @@ There are two common modes for using Batfish.
   - allinone -runmode interactive
 
 * Running the client independently
-  - batfish_client -coordinatorhost <service host> -runmode interactive
+  - batfish_client -coordinatorhost \<service host> -runmode interactive
 
 Each will bring up an interactive console using which you can analyze configurations. Type 'help' to see the list of available commands. 
 
 The [Java demo] (https://github.com/arifogel/batfish/blob/master/demos/java/commands) contains an example analysis workflow over the configuration test rig included in the repository. 
 
 For non-interactive analysis, all commands that the client accepts on the console can be put in a file and provided to the client as input
-   - allinone -cmdfile <command file> //when running client/service together 
-   - batfish_client -coordinatorhost <service host> -cmdfile <command file> //when running client independently
+   - allinone -cmdfile \<command file> //when running client/service together 
+   - batfish_client -coordinatorhost \<service host> -cmdfile \<command file> //when running client independently
+
+The Java demo file is a valid command file that you can use as an example input.
