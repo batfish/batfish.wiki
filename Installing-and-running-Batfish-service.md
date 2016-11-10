@@ -49,4 +49,4 @@ Except where otherwise noted, everything in this repository is provided under th
 
 7. Explore using a client
 
-   Once the service is up and running, you can use either the Java client or Python scripts to analyze your configurations. 
+   Once the service is running, you can use either the Java client or Python scripts to analyze your configurations. 
