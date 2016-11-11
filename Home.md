@@ -1,1 +1,1 @@
-These WiKi pages provide information for users and developers of Batfish. Navigate using the sidebar on the right.
+These Wiki pages provide information for users and developers of Batfish. Navigate using the sidebars on the right.
