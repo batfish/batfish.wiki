@@ -56,7 +56,7 @@ Batfish can take the topology file in two formats:
  Example:
 
         BATFISH_TOPOLOGY
-        "node1":interface1, node2:'interface2:2:2'
+        "node1":interface1, node2:'interface2:2:2' # I sure love comments
         "node2:'interface2:2:2', node1:"interface1"
 2. GNS3 Format
 
