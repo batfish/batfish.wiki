@@ -44,4 +44,20 @@ The host json files contain basic information about the hosts attached to the ne
 
 ### Format for the topology file
 
-Batfish can take the topology file in two formats .... ** Ari to fill this in **
+Batfish can take the topology file in two formats:
+
+1. Batfish Format
+
+ Such a file begins with the batfish topology header, and contains a list of edges, one-per-line.
+ Comments beginning with '#' are allowed, extending until the end of the line.
+ An edge consists of a pair of node-interface pairs separated by a comma.
+ A node-interface pair consists of a pair of strings separated by a colon.
+ And string may be enclosed in single or double-quotes.
+ Example:
+
+        BATFISH_TOPOLOGY
+        "node1":interface1, node2:'interface2:2:2'
+        "node2:'interface2:2:2', node1:"interface1"
+2. GNS3 Format
+
+ Batfish can parse the topology from the 'topology.net' file inside a GNS3 Project (tested with version 0.8.7, not known to work with 1.0+)
