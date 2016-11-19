@@ -99,7 +99,9 @@ Default value is '.*' (i.e., all ACLs).
 Default value is '.*' (all nodes).
 
 *Example(s):*
-* *bf_answer("AclReachability", aclNameRegex='OUTSIDE_TO_INSIDE.*')*: Analyzes only ACLs whose names start with 'OUTSIDE_TO_INSIDE'.
+* bf_answer("AclReachability", aclNameRegex='OUTSIDE_TO_INSIDE.*')
+
+  Analyzes only ACLs whose names start with 'OUTSIDE_TO_INSIDE'.
 
 
 ***
@@ -133,7 +135,9 @@ It can output all eBGP/iBGP advertisements that are exchanged in the network.
 * *sent*:  (True|False) which indicates if sent advertisements should be included. Default is True.
 
 *Example(s):*
-* *bf_answer("BgpAdvertisements", sent='False', nodeRegex='as1.*')*: Lists all BGP advertisements received (not sent) by nodes whose names start with 'as1'.
+* bf_answer("BgpAdvertisements", sent='False', nodeRegex='as1.*')
+
+  Lists all BGP advertisements received (not sent) by nodes whose names start with 'as1'.
 
 
 ***
