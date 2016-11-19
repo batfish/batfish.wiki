@@ -10,26 +10,32 @@
 [BgpAdvertisements(ebgp, ibgp, nodeRegex, prefixRange, received, sent)] (#bgpadvertisements)
  * Lists BGP adverstisements in the network.
 
-[BgpSessionCheck(foreignBgpGroups, node1Regex)] (#bgpsessioncheck)
+[BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
  * Checks if BGP sessions are correctly configured.
 
 [CompareSameName(namedStructType, nodeRegex)] (#comparesamename)
  * Compares named structures with identical names across multiple nodes.
 
-[EnvironmentCreationQuestionPlugin.java()] (#environmentcreationquestionplugin.java)
+[EnvironmentCreation()] (#environmentcreation)
  * Details coming
 
 
-[IpsecVpnCheckQuestionPlugin.java()] (#ipsecvpncheckquestionplugin.java)
- * Details coming
+[IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
+ * Checks if IPSec VPNs are correctly configured
+<p>
+Details coming
 
 
-[IsisLoopbacksQuestionPlugin.java()] (#isisloopbacksquestionplugin.java)
- * Details coming
+[IsisLoopbacks(nodeRegex)] (#isisloopbacks)
+ * Lists which loopbacks interfaces are being announced into ISIS
+<p>
+Details coming
 
 
-[NeighborsQuestionPlugin.java()] (#neighborsquestionplugin.java)
- * Details coming
+[Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
+ * Lists neighbor relationships in the testrig
+<p>
+Details coming
 
 
 [NodesPathQuestionPlugin.java()] (#nodespathquestionplugin.java)
@@ -130,7 +136,7 @@ It can output all eBGP/iBGP advertisements that are exchanged in the network.
 * *ebgp*:  (True|False) which indicates if eBGP advertisements should be included. Default is True.
 * *ibgp*:  (True|False) which indicates if iBGP advertisements should be included. Default is True.
 * *nodeRegex*:  Regular expression for names of nodes to include. Default value is '.*' (all nodes).
-* *prefixRange*:  Details coming
+* *prefixRange*:  Details coming. Default is entire range.
 * *received*:  (True|False) which indicates if received advertisements should be included. Default is True.
 * *sent*:  (True|False) which indicates if sent advertisements should be included. Default is True.
 
@@ -151,8 +157,14 @@ Details coming
 
 
 *Parameter(s):*
-* *foreignBgpGroups*:  Details comings
-* *node1Regex*:  Regular experssion 
+* *foreignBgpGroups*:  Details coming.
+* *node1Regex*:  Regular expression to match the nodes names for one end of the sessions. Default is '.*' (all nodes).
+* *node2Regex*:  Regular expression to match the nodes names for the other end of the sessions. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("BgpSessionCheck", node1Regex="as1.*", node2Regex="as2.*")
+
+  Checks all BGP sessions between nodes that start with as1 and those that start with as2.
 
 
 ***
@@ -186,7 +198,7 @@ Default value is '[]' (which denotes all structure types).
 
 ***
 
-#### EnvironmentCreationQuestionPlugin.java
+#### EnvironmentCreation
 
 
 Details coming
@@ -195,29 +207,63 @@ Details coming
 
 ***
 
-#### IpsecVpnCheckQuestionPlugin.java
+#### IpsecVpnCheck
 
 
+Checks if IPSec VPNs are correctly configured
+<p>
 Details coming
 
+
+*Parameter(s):*
+* *node1Regex*:  Regular expression to match the nodes names for one end of the sessions. Default is '.*' (all nodes).
+* *node2Regex*:  Regular expression to match the nodes names for the other end of the sessions. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("IpsecVpnCheck", node1Regex="as1.*", node2Regex="as2.*")
+
+  Checks all IPSec VPN sessions between nodes that start with as1 and those that start with as2.
 
 
 ***
 
-#### IsisLoopbacksQuestionPlugin.java
+#### IsisLoopbacks
 
 
+Lists which loopbacks interfaces are being announced into ISIS
+<p>
 Details coming
 
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include. 
+Default value is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("IsisLoopbacks", nodeRegex='as2.*')
+
+  Answers the question only for nodes whose names start with 'as2'.
 
 
 ***
 
-#### NeighborsQuestionPlugin.java
+#### Neighbors
 
 
+Lists neighbor relationships in the testrig
+<p>
 Details coming
 
+
+*Parameter(s):*
+* *neighborType*:  The type(s) of neighbor relationships to focus on among (eBGP, iBGP, IP). Default is IP.
+* *node1Regex*:  Regular expression to match the nodes names for one end of pair. Default is '.*' (all nodes).
+* *node2Regex*:  Regular expression to match the nodes names for the other end of the pair. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Neighbors", neighborType=["ebgp", "ibgp"] node1Regex="as1.*", node2Regex="as2.*")
+
+  Shows all eBGP and iBGP neighbor relationships between nodes that start with as1 and those that start with as2.
 
 
 ***
