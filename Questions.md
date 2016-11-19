@@ -24,10 +24,7 @@
  * Checks if IPSec VPNs are correctly configured.
 
 [IsisLoopbacks(nodeRegex)] (#isisloopbacks)
- * Lists which loopbacks interfaces are being announced into ISIS
-<p>
-Details coming
-
+ * Lists which loopbacks interfaces are being announced into ISIS.
 
 [Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
  * Lists neighbor relationships in the testrig.
@@ -224,7 +221,7 @@ Details coming
 #### IsisLoopbacks
 
 
-Lists which loopbacks interfaces are being announced into ISIS
+Lists which loopbacks interfaces are being announced into ISIS.
 <p>
 Details coming
 
