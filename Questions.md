@@ -21,10 +21,7 @@
 
 
 [IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
- * Checks if IPSec VPNs are correctly configured
-<p>
-Details coming
-
+ * Checks if IPSec VPNs are correctly configured.
 
 [IsisLoopbacks(nodeRegex)] (#isisloopbacks)
  * Lists which loopbacks interfaces are being announced into ISIS
@@ -33,10 +30,7 @@ Details coming
 
 
 [Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
- * Lists neighbor relationships in the testrig
-<p>
-Details coming
-
+ * Lists neighbor relationships in the testrig.
 
 [NodesPathQuestionPlugin.java()] (#nodespathquestionplugin.java)
  * Details coming
@@ -210,7 +204,7 @@ Details coming
 #### IpsecVpnCheck
 
 
-Checks if IPSec VPNs are correctly configured
+Checks if IPSec VPNs are correctly configured.
 <p>
 Details coming
 
@@ -250,7 +244,7 @@ Default value is '.*' (all nodes).
 #### Neighbors
 
 
-Lists neighbor relationships in the testrig
+Lists neighbor relationships in the testrig.
 <p>
 Details coming
 
