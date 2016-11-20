@@ -16,10 +16,6 @@
 [CompareSameName(namedStructType, nodeRegex)] (#comparesamename)
  * Compares named structures with identical names across multiple nodes.
 
-[EnvironmentCreation()] (#environmentcreation)
- * Details coming
-
-
 [IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
  * Checks if IPSec VPNs are correctly configured.
 
@@ -29,53 +25,46 @@
 [Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
  * Lists neighbor relationships in the testrig.
 
+[Nodes(nodeRegex, nodeType, summary)] (#nodes)
+ * Outputs the configuration nodes in the network.
+
 [NodesPathQuestionPlugin.java()] (#nodespathquestionplugin.java)
  * Details coming
 
 
-[NodesQuestionPlugin.java()] (#nodesquestionplugin.java)
+[OspfLoopbacks(nodeRegex)] (#ospfloopbacks)
+ * Lists which loopbacks interfaces are being announced into OSPF.
+
+[PairwiseVpnConnectivity(node1Regex, node2Regex)] (#pairwisevpnconnectivity)
+ * Checks if VPN connectivity between pairs of nodes is correctly configured.
+
+[Reachability(DetailsComing)] (#reachability)
  * Details coming
+<p>
+More details coming
 
 
-[OspfLoopbacksQuestionPlugin.java()] (#ospfloopbacksquestionplugin.java)
- * Details coming
+[Routes(nodeRegex)] (#routes)
+ * Outputs all routes (RIB) at nodes in the network.
 
+[SelfAdjacencies(nodeRegex)] (#selfadjacencies)
+ * //<question_page_comment>
+Outputs cases where two interfaces on the same node are in the same subnet.
 
-[PairwiseVpnConnectivityQuestionPlugin.java()] (#pairwisevpnconnectivityquestionplugin.java)
- * Details coming
+[Traceroute(ingressNode, dscp, dstIp, dstPort, ecn, icmpCode, icmpType, ipProtocol, srcIp, srcPort, stateVar, tcpAck, tcpAck, tcpAck, tcpCwr, tcpEce, tcpFin, tcpPsh, tcpRst, tcpSyn, tcpUrg)] (#traceroute)
+ * Perform a traceroute.
 
+[UndefinedReferences(nodeRegex)] (#undefinedreferences)
+ * Outputs cases where undefined structures (e.g., ACL, routemaps) are referenced.
 
-[ReachabilityQuestionPlugin.java()] (#reachabilityquestionplugin.java)
- * Details coming
+[UniqueBgpPrefixOrigination(nodeRegex)] (#uniquebgpprefixorigination)
+ * Lists cases where the same prefix is originated by multiple BGP speakers.
 
+[UniqueIpAssignments(nodeRegex, verbose)] (#uniqueipassignments)
+ * Lists IP addresses that are assigned to multiple interfaces.
 
-[RoutesQuestionPlugin.java()] (#routesquestionplugin.java)
- * Details coming
-
-
-[SelfAdjacenciesQuestionPlugin.java()] (#selfadjacenciesquestionplugin.java)
- * Details coming
-
-
-[TracerouteQuestionPlugin.java()] (#traceroutequestionplugin.java)
- * Details coming
-
-
-[UndefinedReferencesQuestionPlugin.java()] (#undefinedreferencesquestionplugin.java)
- * Details coming
-
-
-[UniqueBgpPrefixOriginationQuestionPlugin.java()] (#uniquebgpprefixoriginationquestionplugin.java)
- * Details coming
-
-
-[UniqueIpAssignmentsQuestionPlugin.java()] (#uniqueipassignmentsquestionplugin.java)
- * Details coming
-
-
-[UnusedStructuresQuestionPlugin.java()] (#unusedstructuresquestionplugin.java)
- * Details coming
-
+[UnusedStructures(nodeRegex)] (#unusedstructures)
+ * Outputs cases where structures (e.g., ACL, routemaps) are defined but not used.
 
 
 
@@ -189,15 +178,6 @@ Default value is '[]' (which denotes all structure types).
 
 ***
 
-#### EnvironmentCreation
-
-
-Details coming
-
-
-
-***
-
 #### IpsecVpnCheck
 
 
@@ -259,6 +239,29 @@ Details coming
 
 ***
 
+#### Nodes
+
+
+Outputs the configuration nodes in the network.
+<p>
+This question may be used to extract the configuration of the node in the 
+Batfish datamodel or a summary of it.
+
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include.
+Default value is '.*' (all nodes).
+* *nodeType*:  Set of nodes to focus on among (BGP, ISIS, OSPF). Default is empty set ('[]') which indicates all types.
+* *summary*:  (True|False) which indicates if the full configuration or a summarized view should be output.  Default is True.
+
+*Example(s):*
+* bf_answer("Nodes", nodeType=["bgp"], nodeRegex="as1.*", summary=False)
+
+  Outputs the full configuration of all nodes whose names begin with "as1" and run BGP.
+
+
+***
+
 #### NodesPathQuestionPlugin.java
 
 
@@ -268,101 +271,233 @@ Details coming
 
 ***
 
-#### NodesQuestionPlugin.java
+#### OspfLoopbacks
 
 
-Details coming
+Lists which loopbacks interfaces are being announced into OSPF.
+<p>
+When running OSPF, it is a good practice to announce loopbacks interface IPs into OSPF. 
+This question produces the list of nodes for which such announcements are happening. 
 
 
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include. 
+Default value is '.*' (all nodes).
 
-***
+*Example(s):*
+* bf_answer("OspfLoopbacks", nodeRegex='as2.*')
 
-#### OspfLoopbacksQuestionPlugin.java
-
-
-Details coming
-
-
-
-***
-
-#### PairwiseVpnConnectivityQuestionPlugin.java
-
-
-Details coming
-
+  Answers the question only for nodes whose names start with 'as2'.
 
 
 ***
 
-#### ReachabilityQuestionPlugin.java
+#### PairwiseVpnConnectivity
 
 
-Details coming
+Checks if VPN connectivity between pairs of nodes is correctly configured.
+<p>
+Details coming on what it means to be correctly configured.
 
 
+*Parameter(s):*
+* *node1Regex*:  Regular expression to match the nodes names for one end of the sessions. Default is '.*' (all nodes).
+* *node2Regex*:  Regular expression to match the nodes names for the other end of the sessions. Default is '.*' (all nodes).
 
-***
+*Example(s):*
+* bf_answer("PairwiseVpnConnectivity", node1Regex="as1.*", node2Regex="as2.*")
 
-#### RoutesQuestionPlugin.java
-
-
-Details coming
-
-
-
-***
-
-#### SelfAdjacenciesQuestionPlugin.java
-
-
-Details coming
-
+  Checks pairwise VPN connectivity between nodes that start with as1 and those that start with as2.
 
 
 ***
 
-#### TracerouteQuestionPlugin.java
+#### Reachability
 
 
 Details coming
+<p>
+More details coming
 
+
+*Parameter(s):*
+* *DetailsComing*:  Details coming
+
+*Example(s):*
+* bf_answer("Reachability", dstIps=["2.128.0.101"], dstPorts=[53], ipProtocols=["UDP"], actions=["drop"])
+
+  Finds all (starting node, packet header) combinations that cannot reach (action=drop) the 2.128.0.101 using a DNS (UDP on port 53) packet.
+* bf_answer_type("Reachability", actions=["ACCEPT"], dstIps=["2.128.1.101"], notDstPorts=[22], notIpProtocols=["TCP"])
+
+  Finds all (starting node, packet header) combinations that can reach (action=drop) 2.128.1.101 using non-SSH packets.
 
 
 ***
 
-#### UndefinedReferencesQuestionPlugin.java
+#### Routes
 
 
-Details coming
+Outputs all routes (RIB) at nodes in the network.
+<p>
+It produces routes from all protocols (e.g., BGP, OSPF, static, and connected).
 
 
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include.
+Default value is '.*' (all nodes).
 
-***
+*Example(s):*
+* bf_answer("Nodes", nodeRegex="as1.*")
 
-#### UniqueBgpPrefixOriginationQuestionPlugin.java
-
-
-Details coming
-
-
-
-***
-
-#### UniqueIpAssignmentsQuestionPlugin.java
-
-
-Details coming
-
+  Outputs the routes for all nodes whose names begin with "as1".
 
 
 ***
 
-#### UnusedStructuresQuestionPlugin.java
+#### SelfAdjacencies
 
 
-Details coming
+//<question_page_comment>
+Outputs cases where two interfaces on the same node are in the same subnet. 
+<p>
+This occurrence likely indicates an error in IP address announcement.
 
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include.
+Default value is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("SelfAdjacencies", nodeRegex="as1.*")
+
+  Analyze nodes whose names begin with "as1".
+
+
+***
+
+#### Traceroute
+
+
+Perform a traceroute.
+<p>
+This question performs a virtual traceroute in the network from a starting node. 
+The destination IP is randomly picked if not explicitly specified. 
+Other IP headers are also randomly picked if unspecified, with a bias toward generating packets similar to a real traceroute (see below).
+<p>
+Unlike a real traceroute, this traceroute is directional. That is, for it to succeed, the reverse connectivity is not needed.
+This feature can help debug connectivity issues by decoupling the two directions. 
+
+
+*Parameter(s):*
+* *ingressNode*:  Name of the node where the traceroute should be done from. This parameter is mandatory and has no default value.
+* *dscp*:  Details coming
+* *dstIp*:  Destination IP for the traceroute. The default is to pick one randomly.
+* *dstPort*:  Destination port for the traceroute. The default is Details coming.
+* *ecn*:  Details coming
+* *icmpCode*:  Details coming
+* *icmpType*:  Details coming
+* *ipProtocol*:  Details coming
+* *srcIp*:  Details coming
+* *srcPort*:  Details coming
+* *stateVar*:  Details coming
+* *tcpAck*:  Details coming
+* *tcpAck*:  Details coming
+* *tcpAck*:  Details coming
+* *tcpCwr*:  Details coming
+* *tcpEce*:  Details coming
+* *tcpFin*:  Details coming
+* *tcpPsh*:  Details coming
+* *tcpRst*:  Details coming
+* *tcpSyn*:  Details coming
+* *tcpUrg*:  Details coming
+
+*Example(s):*
+* bf_answer("Traceroute", ingressNode="as2border1", dstIp="2.128.0.101", dstPort=53, ipProtocol="UDP")
+
+  Show the path of a DNS packet (UDP to port 53) from as2border1
+
+
+***
+
+#### UndefinedReferences
+
+
+Outputs cases where undefined structures (e.g., ACL, routemaps) are referenced.
+<p>
+Such occurrences indicate configuration errors and can have serious consequences with some vendors.
+
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include.
+Default value is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Nodes", nodeRegex="as1.*")
+
+  Analyze all nodes whose names begin with "as1".
+
+
+***
+
+#### UniqueBgpPrefixOrigination
+
+
+Lists cases where the same prefix is originated by multiple BGP speakers.
+<p>
+Except in cases of anycast or a multihoming arrangement, a prefix be originated by only one BGP speakers. 
+This question produces the list of prefixes for which this condition does not hold. 
+
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include. 
+Default value is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("UniqueBgpPrefixOrigination", nodeRegex='as2.*')
+
+  Answers the question only for nodes whose names start with 'as2'.
+
+
+***
+
+#### UniqueIpAssignments
+
+
+Lists IP addresses that are assigned to multiple interfaces. 
+<p>
+Except in cases of anycast, an IP address should be assigned to only one interface. 
+This question produces the list of IP addresses for which this condition does not hold. 
+
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include. 
+Default value is '.*' (all nodes).
+* *verbose*:  Details coming
+
+*Example(s):*
+* bf_answer("UniqueIpAssignments", nodeRegex='as2.*')
+
+  Answers the question only for nodes whose names start with 'as2'.
+
+
+***
+
+#### UnusedStructures
+
+
+Outputs cases where structures (e.g., ACL, routemaps) are defined but not used.
+<p>
+Such occurrences could be configuration errors or leftover cruft. 
+
+
+*Parameter(s):*
+* *nodeRegex*:  Regular expression for names of nodes to include.
+Default value is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Nodes", nodeRegex="as1.*")
+
+  Analyze all nodes whose names begin with "as1".
 
 
 ***
