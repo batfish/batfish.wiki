@@ -1,10 +1,12 @@
 #Question categories
 
-  - [Questions about correctness of individual configuration files] (#questions-about-correctness-of-individual-configuration-files)
-  - [Questions about consistency across multiple configuration files] (#questions-about-consistency-across-multiple-configuration-files)
+  - [Questions about configuration of individual nodes] (#questions-about-configuration-of-individual-nodes)
+  - [Questions about consistency of configuration across nodes] (#questions-about-consistency-of-configuration-across-nodes)
   - [Questions about RIBs and FIBs] (#questions-about-ribs-and-fibs)
   - [Miscellaneous] (#miscellaneous)
-## Questions about correctness of individual configuration files
+
+
+## Questions about configuration of individual nodes
 [AclReachability(aclNameRegex, nodeRegex)] (#aclreachability)
  * Identifies unreachable lines in ACLs.
 
@@ -13,6 +15,10 @@
 
 [Nodes(nodeRegex, nodeType, summary)] (#nodes)
  * Outputs the configuration nodes in the network.
+
+[NodesPath(paths, path, suffix, summary)] (#nodespath)
+ * Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
+data model that is the output of the 'Nodes' question.
 
 [OspfLoopbacks(nodeRegex)] (#ospfloopbacks)
  * Lists which loopbacks interfaces are being announced into OSPF.
@@ -107,6 +113,44 @@ names begin with "as1" and run BGP.
 
 ***
 
+#### NodesPath
+
+
+Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
+data model that is the output of the 'Nodes' question.
+<p>
+This query can be used to perform server-side queries for the presence or
+absence of specified patterns in the data model induced by the
+configurations supplied in the test-rig.
+
+
+*Parameter(s):*
+* *paths*: 
+A JSON list of path queries, each of which is a JSON object
+containing the remaining documented fields (path, suffix,
+summary). For each specified path query, the question returns a
+list of paths in the data model matching the criteria of the
+query.
+* *path*: 
+The JsonPath query to execute.
+* *suffix*: 
+Defaults to false. If true, then each path in the returned list
+will map to the remaining content of the datamodel at the end of
+that path. This can be useful for debugging, but can also be
+very verbose. If false, then each path will map to a null value.
+* *summary*: 
+Defaults to false. If true, then instead of outputting each
+matching path, only the count of matching paths will be output.
+
+*Example(s):*
+* bf_answer("NodesPath",
+
+  paths=[{"path":"$.nodes[*].interfaces[*][?(@.mtu !=
+1500)].mtu"}]) Return all interfaces with MTUs not equal to 1500
+
+
+***
+
 #### OspfLoopbacks
 
 
@@ -197,7 +241,7 @@ is '.*' (all nodes).
 
 ***
 
-## Questions about consistency across multiple configuration files
+## Questions about consistency of configuration across nodes
 [BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
  * Checks if BGP sessions are correctly configured.
 
@@ -580,17 +624,13 @@ of a DNS packet (UDP to port 53) from as2border1
 ***
 
 ## Miscellaneous
-[AssertQuestionPlugin.java(assertions)] (#assertquestionplugin.java)
+[Assert(assertions)] (#assert)
  * Checks assertions.
-
-[NodesPath(paths, path, suffix, summary)] (#nodespath)
- * Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
-data model that is the output of the 'Nodes' question.
 
 
 
 ### Detailed Descriptions
-#### AssertQuestionPlugin.java
+#### Assert
 
 
 Checks assertions.
@@ -599,44 +639,6 @@ Checks assertions.
 *Parameter(s):*
 * *assertions*: 
 List of assertions
-
-
-***
-
-#### NodesPath
-
-
-Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
-data model that is the output of the 'Nodes' question.
-<p>
-This query can be used to perform server-side queries for the presence or
-absence of specified patterns in the data model induced by the
-configurations supplied in the test-rig.
-
-
-*Parameter(s):*
-* *paths*: 
-A JSON list of path queries, each of which is a JSON object
-containing the remaining documented fields (path, suffix,
-summary). For each specified path query, the question returns a
-list of paths in the data model matching the criteria of the
-query.
-* *path*: 
-The JsonPath query to execute.
-* *suffix*: 
-Defaults to false. If true, then each path in the returned list
-will map to the remaining content of the datamodel at the end of
-that path. This can be useful for debugging, but can also be
-very verbose. If false, then each path will map to a null value.
-* *summary*: 
-Defaults to false. If true, then instead of outputting each
-matching path, only the count of matching paths will be output.
-
-*Example(s):*
-* bf_answer("NodesPath",
-
-  paths=[{"path":"$.nodes[*].interfaces[*][?(@.mtu !=
-1500)].mtu"}]) Return all interfaces with MTUs not equal to 1500
 
 
 ***
