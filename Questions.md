@@ -35,6 +35,45 @@ referenced.
  * Outputs cases where structures (e.g., ACL, routemaps) are defined but not
 used.
 
+## Questions about consistency of configuration across nodes
+[BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
+ * Checks if BGP sessions are correctly configured.
+
+[CompareSameName(namedStructType, nodeRegex)] (#comparesamename)
+ * Compares named structures with identical names across multiple nodes.
+
+[IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
+ * Checks if IPSec VPNs are correctly configured.
+
+[Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
+ * Lists neighbor relationships in the testrig.
+
+[PairwiseVpnConnectivity(node1Regex, node2Regex)] (#pairwisevpnconnectivity)
+ * Checks if VPN connectivity between pairs of nodes is correctly configured.
+
+[UniqueBgpPrefixOrigination(nodeRegex)] (#uniquebgpprefixorigination)
+ * Lists cases where the same prefix is originated by multiple BGP speakers.
+
+[UniqueIpAssignments(nodeRegex, verbose)] (#uniqueipassignments)
+ * Lists IP addresses that are assigned to multiple interfaces.
+
+## Questions about RIBs and FIBs
+[BgpAdvertisements(ebgp, ibgp, nodeRegex, prefixRange, received, sent)] (#bgpadvertisements)
+ * Lists BGP adverstisements in the network.
+
+[Reachability(DetailsComing)] (#reachability)
+ * Details coming.
+
+[Routes(nodeRegex)] (#routes)
+ * Outputs all routes (RIB) at nodes in the network.
+
+[Traceroute(ingressNode, dscp, dstIp, dstPort, ecn, icmpCode, icmpType, ipProtocol, srcIp, srcPort, stateVar, tcpAck, tcpAck, tcpAck, tcpCwr, tcpEce, tcpFin, tcpPsh, tcpRst, tcpSyn, tcpUrg)] (#traceroute)
+ * Perform a traceroute.
+
+## Miscellaneous
+[Assert(assertions)] (#assert)
+ * Checks assertions.
+
 
 
 ### Detailed Descriptions
@@ -63,6 +102,138 @@ is '.*' (all nodes).
 
 ***
 
+#### Assert
+
+
+Checks assertions.
+
+
+*Parameter(s):*
+* *assertions*: 
+List of assertions
+
+
+***
+
+#### BgpAdvertisements
+
+
+Lists BGP adverstisements in the network.
+<p>
+It can output all eBGP/iBGP advertisements that are exchanged in the
+network.
+
+
+*Parameter(s):*
+* *ebgp*: 
+(True|False) which indicates if eBGP advertisements should be
+included. Default is True.
+* *ibgp*: 
+(True|False) which indicates if iBGP advertisements should be
+included. Default is True.
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+* *prefixRange*: 
+Details coming. Default is entire range.
+* *received*: 
+(True|False) which indicates if received advertisements should
+be included. Default is True.
+* *sent*: 
+(True|False) which indicates if sent advertisements should be
+included. Default is True.
+
+*Example(s):*
+* bf_answer("BgpAdvertisements", sent='False', nodeRegex='as1.*')
+
+  Lists all BGP advertisements received (not sent) by nodes whose
+names start with 'as1'.
+
+
+***
+
+#### BgpSessionCheck
+
+
+Checks if BGP sessions are correctly configured.
+<p>
+Details coming
+
+
+*Parameter(s):*
+* *foreignBgpGroups*: 
+Details coming.
+* *node1Regex*: 
+Regular expression to match the nodes names for one end of the
+sessions. Default is '.*' (all nodes).
+* *node2Regex*: 
+Regular expression to match the nodes names for the other end of
+the sessions. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("BgpSessionCheck", node1Regex="as1.*",
+
+  node2Regex="as2.*") Checks all BGP sessions between nodes that
+start with as1 and those that start with as2.
+
+
+***
+
+#### CompareSameName
+
+
+Compares named structures with identical names across multiple nodes.
+<p>
+Named structures refer to constructs like route-maps and access-control
+lists. Often, identical functionality is needed on multiple routers and it
+is common to have the same name for those structures across routers. We
+compare the contents of structures with the same name across different
+routers. When the contents of a same-named structure differ across
+routers, it usually indicates a configuration error. For instance, if the
+ACL named ``\verb|block_non_http_ssh|'' has identical content on nine out
+of ten routers, but is different in the tenth router, the ACL is likely
+misconfigured on the tenth router.
+
+
+*Parameter(s):*
+* *namedStructType*: 
+Set of structure types to analyze drawn from ( AsPathAccessList,
+CommunityList, IkeGateway, IkePolicies, IkeProposal,
+IpAccessList, IpsecPolicy, IpsecProposal, IpsecVpn,
+RouteFilterList, RoutingPolicy) Default value is '[]' (which
+denotes all structure types).
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+
+
+***
+
+#### IpsecVpnCheck
+
+
+Checks if IPSec VPNs are correctly configured.
+<p>
+Details coming
+
+
+*Parameter(s):*
+* *node1Regex*: 
+Regular expression to match the nodes names for one end of the
+sessions. Default is '.*' (all nodes).
+* *node2Regex*: 
+Regular expression to match the nodes names for the other end of
+the sessions. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("IpsecVpnCheck", node1Regex="as1.*",
+
+  node2Regex="as2.*") Checks all IPSec VPN sessions between nodes
+that start with as1 and those that start with as2.
+
+
+***
+
 #### IsisLoopbacks
 
 
@@ -80,6 +251,35 @@ is '.*' (all nodes).
 * bf_answer("IsisLoopbacks", nodeRegex='as2.*') Answers the
 
   question only for nodes whose names start with 'as2'.
+
+
+***
+
+#### Neighbors
+
+
+Lists neighbor relationships in the testrig.
+<p>
+Details coming
+
+
+*Parameter(s):*
+* *neighborType*: 
+The type(s) of neighbor relationships to focus on among (eBGP,
+iBGP, IP). Default is IP.
+* *node1Regex*: 
+Regular expression to match the nodes names for one end of pair.
+Default is '.*' (all nodes).
+* *node2Regex*: 
+Regular expression to match the nodes names for the other end of
+the pair. Default is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Neighbors", neighborType=["ebgp", "ibgp"]
+
+  node1Regex="as1.*", node2Regex="as2.*") Shows all eBGP and iBGP
+neighbor relationships between nodes that start with as1 and
+those that start with as2.
 
 
 ***
@@ -174,209 +374,6 @@ is '.*' (all nodes).
 
 ***
 
-#### SelfAdjacencies
-
-
-Outputs cases where two interfaces on the same node are in the same
-subnet.
-<p>
-This occurrence likely indicates an error in IP address announcement.
-
-
-*Parameter(s):*
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("SelfAdjacencies", nodeRegex="as1.*") Analyze nodes
-
-  whose names begin with "as1".
-
-
-***
-
-#### UndefinedReferences
-
-
-Outputs cases where undefined structures (e.g., ACL, routemaps) are
-referenced.
-<p>
-Such occurrences indicate configuration errors and can have serious
-consequences with some vendors.
-
-
-*Parameter(s):*
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("Nodes", nodeRegex="as1.*") Analyze all nodes whose
-
-  names begin with "as1".
-
-
-***
-
-#### UnusedStructures
-
-
-Outputs cases where structures (e.g., ACL, routemaps) are defined but not
-used.
-<p>
-Such occurrences could be configuration errors or leftover cruft.
-
-
-*Parameter(s):*
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("Nodes", nodeRegex="as1.*") Analyze all nodes whose
-
-  names begin with "as1".
-
-
-***
-
-## Questions about consistency of configuration across nodes
-[BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
- * Checks if BGP sessions are correctly configured.
-
-[CompareSameName(namedStructType, nodeRegex)] (#comparesamename)
- * Compares named structures with identical names across multiple nodes.
-
-[IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
- * Checks if IPSec VPNs are correctly configured.
-
-[Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
- * Lists neighbor relationships in the testrig.
-
-[PairwiseVpnConnectivity(node1Regex, node2Regex)] (#pairwisevpnconnectivity)
- * Checks if VPN connectivity between pairs of nodes is correctly configured.
-
-[UniqueBgpPrefixOrigination(nodeRegex)] (#uniquebgpprefixorigination)
- * Lists cases where the same prefix is originated by multiple BGP speakers.
-
-[UniqueIpAssignments(nodeRegex, verbose)] (#uniqueipassignments)
- * Lists IP addresses that are assigned to multiple interfaces.
-
-
-
-### Detailed Descriptions
-#### BgpSessionCheck
-
-
-Checks if BGP sessions are correctly configured.
-<p>
-Details coming
-
-
-*Parameter(s):*
-* *foreignBgpGroups*: 
-Details coming.
-* *node1Regex*: 
-Regular expression to match the nodes names for one end of the
-sessions. Default is '.*' (all nodes).
-* *node2Regex*: 
-Regular expression to match the nodes names for the other end of
-the sessions. Default is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("BgpSessionCheck", node1Regex="as1.*",
-
-  node2Regex="as2.*") Checks all BGP sessions between nodes that
-start with as1 and those that start with as2.
-
-
-***
-
-#### CompareSameName
-
-
-Compares named structures with identical names across multiple nodes.
-<p>
-Named structures refer to constructs like route-maps and access-control
-lists. Often, identical functionality is needed on multiple routers and it
-is common to have the same name for those structures across routers. We
-compare the contents of structures with the same name across different
-routers. When the contents of a same-named structure differ across
-routers, it usually indicates a configuration error. For instance, if the
-ACL named ``\verb|block_non_http_ssh|'' has identical content on nine out
-of ten routers, but is different in the tenth router, the ACL is likely
-misconfigured on the tenth router.
-
-
-*Parameter(s):*
-* *namedStructType*: 
-Set of structure types to analyze drawn from ( AsPathAccessList,
-CommunityList, IkeGateway, IkePolicies, IkeProposal,
-IpAccessList, IpsecPolicy, IpsecProposal, IpsecVpn,
-RouteFilterList, RoutingPolicy) Default value is '[]' (which
-denotes all structure types).
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-
-
-***
-
-#### IpsecVpnCheck
-
-
-Checks if IPSec VPNs are correctly configured.
-<p>
-Details coming
-
-
-*Parameter(s):*
-* *node1Regex*: 
-Regular expression to match the nodes names for one end of the
-sessions. Default is '.*' (all nodes).
-* *node2Regex*: 
-Regular expression to match the nodes names for the other end of
-the sessions. Default is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("IpsecVpnCheck", node1Regex="as1.*",
-
-  node2Regex="as2.*") Checks all IPSec VPN sessions between nodes
-that start with as1 and those that start with as2.
-
-
-***
-
-#### Neighbors
-
-
-Lists neighbor relationships in the testrig.
-<p>
-Details coming
-
-
-*Parameter(s):*
-* *neighborType*: 
-The type(s) of neighbor relationships to focus on among (eBGP,
-iBGP, IP). Default is IP.
-* *node1Regex*: 
-Regular expression to match the nodes names for one end of pair.
-Default is '.*' (all nodes).
-* *node2Regex*: 
-Regular expression to match the nodes names for the other end of
-the pair. Default is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("Neighbors", neighborType=["ebgp", "ibgp"]
-
-  node1Regex="as1.*", node2Regex="as2.*") Shows all eBGP and iBGP
-neighbor relationships between nodes that start with as1 and
-those that start with as2.
-
-
-***
-
 #### PairwiseVpnConnectivity
 
 
@@ -398,107 +395,6 @@ the sessions. Default is '.*' (all nodes).
 
   node2Regex="as2.*") Checks pairwise VPN connectivity between
 nodes that start with as1 and those that start with as2.
-
-
-***
-
-#### UniqueBgpPrefixOrigination
-
-
-Lists cases where the same prefix is originated by multiple BGP speakers.
-<p>
-Except in cases of anycast or a multihoming arrangement, a prefix be
-originated by only one BGP speakers. This question produces the list of
-prefixes for which this condition does not hold.
-
-
-*Parameter(s):*
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-
-*Example(s):*
-* bf_answer("UniqueBgpPrefixOrigination", nodeRegex='as2.*')
-
-  Answers the question only for nodes whose names start with 'as2'.
-
-
-***
-
-#### UniqueIpAssignments
-
-
-Lists IP addresses that are assigned to multiple interfaces.
-<p>
-Except in cases of anycast, an IP address should be assigned to only one
-interface. This question produces the list of IP addresses for which this
-condition does not hold.
-
-
-*Parameter(s):*
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-* *verbose*: 
-Details coming
-
-*Example(s):*
-* bf_answer("UniqueIpAssignments", nodeRegex='as2.*') Answers the
-
-  question only for nodes whose names start with 'as2'.
-
-
-***
-
-## Questions about RIBs and FIBs
-[BgpAdvertisements(ebgp, ibgp, nodeRegex, prefixRange, received, sent)] (#bgpadvertisements)
- * Lists BGP adverstisements in the network.
-
-[Reachability(DetailsComing)] (#reachability)
- * Details coming.
-
-[Routes(nodeRegex)] (#routes)
- * Outputs all routes (RIB) at nodes in the network.
-
-[Traceroute(ingressNode, dscp, dstIp, dstPort, ecn, icmpCode, icmpType, ipProtocol, srcIp, srcPort, stateVar, tcpAck, tcpAck, tcpAck, tcpCwr, tcpEce, tcpFin, tcpPsh, tcpRst, tcpSyn, tcpUrg)] (#traceroute)
- * Perform a traceroute.
-
-
-
-### Detailed Descriptions
-#### BgpAdvertisements
-
-
-Lists BGP adverstisements in the network.
-<p>
-It can output all eBGP/iBGP advertisements that are exchanged in the
-network.
-
-
-*Parameter(s):*
-* *ebgp*: 
-(True|False) which indicates if eBGP advertisements should be
-included. Default is True.
-* *ibgp*: 
-(True|False) which indicates if iBGP advertisements should be
-included. Default is True.
-* *nodeRegex*: 
-Regular expression for names of nodes to include. Default value
-is '.*' (all nodes).
-* *prefixRange*: 
-Details coming. Default is entire range.
-* *received*: 
-(True|False) which indicates if received advertisements should
-be included. Default is True.
-* *sent*: 
-(True|False) which indicates if sent advertisements should be
-included. Default is True.
-
-*Example(s):*
-* bf_answer("BgpAdvertisements", sent='False', nodeRegex='as1.*')
-
-  Lists all BGP advertisements received (not sent) by nodes whose
-names start with 'as1'.
 
 
 ***
@@ -548,6 +444,28 @@ is '.*' (all nodes).
 * bf_answer("Nodes", nodeRegex="as1.*") Outputs the routes for all
 
   nodes whose names begin with "as1".
+
+
+***
+
+#### SelfAdjacencies
+
+
+Outputs cases where two interfaces on the same node are in the same
+subnet.
+<p>
+This occurrence likely indicates an error in IP address announcement.
+
+
+*Parameter(s):*
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("SelfAdjacencies", nodeRegex="as1.*") Analyze nodes
+
+  whose names begin with "as1".
 
 
 ***
@@ -623,22 +541,95 @@ of a DNS packet (UDP to port 53) from as2border1
 
 ***
 
-## Miscellaneous
-[Assert(assertions)] (#assert)
- * Checks assertions.
+#### UndefinedReferences
 
 
-
-### Detailed Descriptions
-#### Assert
-
-
-Checks assertions.
+Outputs cases where undefined structures (e.g., ACL, routemaps) are
+referenced.
+<p>
+Such occurrences indicate configuration errors and can have serious
+consequences with some vendors.
 
 
 *Parameter(s):*
-* *assertions*: 
-List of assertions
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Nodes", nodeRegex="as1.*") Analyze all nodes whose
+
+  names begin with "as1".
+
+
+***
+
+#### UniqueBgpPrefixOrigination
+
+
+Lists cases where the same prefix is originated by multiple BGP speakers.
+<p>
+Except in cases of anycast or a multihoming arrangement, a prefix be
+originated by only one BGP speakers. This question produces the list of
+prefixes for which this condition does not hold.
+
+
+*Parameter(s):*
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("UniqueBgpPrefixOrigination", nodeRegex='as2.*')
+
+  Answers the question only for nodes whose names start with 'as2'.
+
+
+***
+
+#### UniqueIpAssignments
+
+
+Lists IP addresses that are assigned to multiple interfaces.
+<p>
+Except in cases of anycast, an IP address should be assigned to only one
+interface. This question produces the list of IP addresses for which this
+condition does not hold.
+
+
+*Parameter(s):*
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+* *verbose*: 
+Details coming
+
+*Example(s):*
+* bf_answer("UniqueIpAssignments", nodeRegex='as2.*') Answers the
+
+  question only for nodes whose names start with 'as2'.
+
+
+***
+
+#### UnusedStructures
+
+
+Outputs cases where structures (e.g., ACL, routemaps) are defined but not
+used.
+<p>
+Such occurrences could be configuration errors or leftover cruft.
+
+
+*Parameter(s):*
+* *nodeRegex*: 
+Regular expression for names of nodes to include. Default value
+is '.*' (all nodes).
+
+*Example(s):*
+* bf_answer("Nodes", nodeRegex="as1.*") Analyze all nodes whose
+
+  names begin with "as1".
 
 
 ***
