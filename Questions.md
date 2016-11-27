@@ -14,7 +14,7 @@
  * Lists which loopbacks interfaces are being announced into ISIS.
 
 [Nodes(nodeRegex, nodeType, summary)] (#nodes)
- * Outputs the configuration nodes in the network.
+ * Outputs the configuration of nodes in the network.
 
 [NodesPath(paths, path, suffix, summary)] (#nodespath)
  * Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
@@ -291,7 +291,7 @@ those that start with as2.
 #### Nodes
 
 
-Outputs the configuration nodes in the network.
+Outputs the configuration of nodes in the network.
 <p>
 This question may be used to extract the configuration of the node in the
 Batfish datamodel or a summary of it.
