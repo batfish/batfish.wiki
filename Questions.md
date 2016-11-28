@@ -16,7 +16,7 @@
 [Nodes(nodeRegex, nodeType, summary)] (#nodes)
  * Outputs the configuration of nodes in the network.
 
-[NodesPath(paths, path, suffix, summary)] (#nodespath)
+[NodesPath(paths)] (#nodespath)
  * Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
 data model that is the output of the 'Nodes' question.
 
@@ -335,16 +335,14 @@ containing the remaining documented fields (path, suffix,
 summary). For each specified path query, the question returns a
 list of paths in the data model matching the criteria of the
 query.
-* *path*: 
-The JsonPath query to execute.
-* *suffix*: 
-Defaults to false. If true, then each path in the returned list
-will map to the remaining content of the datamodel at the end of
-that path. This can be useful for debugging, but can also be
+* *path*:  The JsonPath query to execute.
+* *suffix*:  Defaults to false. If true, then each path in the returned
+list will map to the remaining content of the datamodel at the end
+of that path. This can be useful for debugging, but can also be
 very verbose. If false, then each path will map to a null value.
-* *summary*: 
-Defaults to false. If true, then instead of outputting each
-matching path, only the count of matching paths will be output.
+* *summary*:  Defaults to false. If true, then instead of outputting
+each matching path, only the count of matching paths will be
+output.
 
 *Example(s):*
 * bf_answer("NodesPath",paths=[{"path":"$.nodes[*].interfaces[*][?(@.mtu!=1500)].mtu"}])
