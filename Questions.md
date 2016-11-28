@@ -347,10 +347,9 @@ Defaults to false. If true, then instead of outputting each
 matching path, only the count of matching paths will be output.
 
 *Example(s):*
-* bf_answer("NodesPath",
+* bf_answer("NodesPath",paths=[{"path":"$.nodes[*].interfaces[*][?(@.mtu!=1500)].mtu"}])
 
-  paths=[{"path":"$.nodes[*].interfaces[*][?(@.mtu !=
-1500)].mtu"}]) Return all interfaces with MTUs not equal to 1500
+  Return all interfaces with MTUs not equal to 1500
 
 
 ***
