@@ -39,7 +39,7 @@ used.
 [BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
  * Checks if BGP sessions are correctly configured.
 
-[CompareSameName(namedStructType, nodeRegex)] (#comparesamename)
+[CompareSameName(namedStructType, nodeRegex, singletons)] (#comparesamename)
  * Compares named structures with identical names across multiple nodes.
 
 [IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
@@ -209,6 +209,9 @@ denotes all structure types).
 * *nodeRegex*: 
 Regular expression for names of nodes to include. Default value
 is '.*' (all nodes).
+* *singletons*: 
+Defaults to false. Specifies whether or not to include named
+structures for which there is only one equivalence class.
 
 
 ***
@@ -218,7 +221,7 @@ is '.*' (all nodes).
 
 Checks if IPSec VPNs are correctly configured.
 <p>
-Details coming
+Details coming on what it means to be correctly configured.
 
 
 *Parameter(s):*
@@ -243,7 +246,9 @@ that start with as1 and those that start with as2.
 
 Lists which loopbacks interfaces are being announced into ISIS.
 <p>
-Details coming
+When running ISIS, it is a good practice to announce loopbacks interface
+IPs into ISIS. This question produces the list of nodes for which such
+announcements are happening.
 
 
 *Parameter(s):*
