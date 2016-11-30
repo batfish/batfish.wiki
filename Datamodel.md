@@ -1,4 +1,4 @@
-# Batfish datamodel in JSON Schema
+The Batfish datamodel in [JSON Schema] (http://json-schema.org/) Draft v4 is below.**An easier-to-browse version is [here] (http://intentionet.github.io/batfish/docson/#../datamodel.json).**
 
     {
       "type" : "object",
@@ -2644,4 +2644,3 @@
         }
       }
     }
-
