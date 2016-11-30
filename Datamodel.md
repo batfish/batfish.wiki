@@ -1,5 +1,7 @@
 Batfish converts vendors configuration files into a vendor-independent datamodel. The complete datamodel in [JSON Schema] (http://json-schema.org/) Draft v4 is below.**An easier-to-browse version is [here] (http://intentionet.github.io/batfish/docson/#../datamodel.json).**
 
+Also see [example datamodels] (https://github.com/intentionet/batfish/blob/master/tests/java/nodes.ref) for [example configs] (https://github.com/intentionet/batfish/tree/master/test_rigs/example).
+
     {
       "type" : "object",
       "id" : "urn:jsonschema:org:batfish:datamodel:Configuration",
