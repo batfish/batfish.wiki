@@ -1,4 +1,4 @@
-The Batfish datamodel in [JSON Schema] (http://json-schema.org/) Draft v4 is below.**An easier-to-browse version is [here] (http://intentionet.github.io/batfish/docson/#../datamodel.json).**
+Batfish converts vendors configuration files into a vendor-independent datamodel. The complete datamodel in [JSON Schema] (http://json-schema.org/) Draft v4 is below.**An easier-to-browse version is [here] (http://intentionet.github.io/batfish/docson/#../datamodel.json).**
 
     {
       "type" : "object",
