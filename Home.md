@@ -8,6 +8,7 @@ These Wiki pages provide information for users and developers of Batfish.
 * For users
    - [Packaging a testrig for analysis] (https://github.com/arifogel/batfish/wiki/Packaging-testrigs-for-analysis)
    - [Questions] (https://github.com/arifogel/batfish/wiki/Questions)
+   - [Datamodel] (https://github.com/arifogel/batfish/wiki/Datamodel)
 
 * For developers
    - Coming soon!
