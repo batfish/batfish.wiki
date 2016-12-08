@@ -20,7 +20,8 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
         "asPathAccessLists" : {
           "additionalProperties" : {
             "$ref" : "#/definitions/AsPathAccessList"
-          }
+          },
+          "description" : "Ari: Key details go here."
         },
         "bgpProcess" : {
           "$ref" : "#/definitions/BgpProcess"
@@ -376,7 +377,8 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
             "asPathAccessLists" : {
               "additionalProperties" : {
                 "$ref" : "#/definitions/AsPathAccessList"
-              }
+              },
+              "description" : "Ari: Key details go here."
             },
             "bgpProcess" : {
               "$ref" : "#/definitions/BgpProcess"
@@ -2627,68 +2629,72 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
             "statements" : {
               "type" : "array",
               "items" : {
-                "oneOf" : [
-                  {
-                    "$ref" : "#/definitions/CallStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/If"
-                  },
-                  {
-                    "$ref" : "#/definitions/RetainCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisLevel"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetVarMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/BufferedStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetWeight"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetNextHop"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOrigin"
-                  },
-                  {
-                    "$ref" : "#/definitions/DeleteCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/PrependAsPath"
-                  },
-                  {
-                    "$ref" : "#/definitions/AddCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/Comment"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetTag"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetLocalPreference"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetMetric"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOspfMetricType"
-                  }
-                ]
+                "$ref" : "#/definitions/Statement"
               }
             }
           }
+        },
+        "Statement" : {
+          "properties" : { },
+          "oneOf" : [
+            {
+              "$ref" : "#/definitions/CallStatement"
+            },
+            {
+              "$ref" : "#/definitions/If"
+            },
+            {
+              "$ref" : "#/definitions/RetainCommunity"
+            },
+            {
+              "$ref" : "#/definitions/SetIsisLevel"
+            },
+            {
+              "$ref" : "#/definitions/SetIsisMetricType"
+            },
+            {
+              "$ref" : "#/definitions/SetVarMetricType"
+            },
+            {
+              "$ref" : "#/definitions/BufferedStatement"
+            },
+            {
+              "$ref" : "#/definitions/SetWeight"
+            },
+            {
+              "$ref" : "#/definitions/SetNextHop"
+            },
+            {
+              "$ref" : "#/definitions/SetCommunity"
+            },
+            {
+              "$ref" : "#/definitions/SetOrigin"
+            },
+            {
+              "$ref" : "#/definitions/DeleteCommunity"
+            },
+            {
+              "$ref" : "#/definitions/PrependAsPath"
+            },
+            {
+              "$ref" : "#/definitions/AddCommunity"
+            },
+            {
+              "$ref" : "#/definitions/Comment"
+            },
+            {
+              "$ref" : "#/definitions/SetTag"
+            },
+            {
+              "$ref" : "#/definitions/SetLocalPreference"
+            },
+            {
+              "$ref" : "#/definitions/SetMetric"
+            },
+            {
+              "$ref" : "#/definitions/SetOspfMetricType"
+            }
+          ]
         },
         "CallStatement" : {
           "type" : "object",
@@ -2730,65 +2736,7 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
             "falseStatements" : {
               "type" : "array",
               "items" : {
-                "oneOf" : [
-                  {
-                    "$ref" : "#/definitions/CallStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/If"
-                  },
-                  {
-                    "$ref" : "#/definitions/RetainCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisLevel"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetVarMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/BufferedStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetWeight"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetNextHop"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOrigin"
-                  },
-                  {
-                    "$ref" : "#/definitions/DeleteCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/PrependAsPath"
-                  },
-                  {
-                    "$ref" : "#/definitions/AddCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/Comment"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetTag"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetLocalPreference"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetMetric"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOspfMetricType"
-                  }
-                ]
+                "$ref" : "#/definitions/Statement"
               }
             },
             "guard" : {
@@ -2797,66 +2745,25 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
             "trueStatements" : {
               "type" : "array",
               "items" : {
-                "oneOf" : [
-                  {
-                    "$ref" : "#/definitions/CallStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/If"
-                  },
-                  {
-                    "$ref" : "#/definitions/RetainCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisLevel"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetIsisMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetVarMetricType"
-                  },
-                  {
-                    "$ref" : "#/definitions/BufferedStatement"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetWeight"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetNextHop"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOrigin"
-                  },
-                  {
-                    "$ref" : "#/definitions/DeleteCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/PrependAsPath"
-                  },
-                  {
-                    "$ref" : "#/definitions/AddCommunity"
-                  },
-                  {
-                    "$ref" : "#/definitions/Comment"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetTag"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetLocalPreference"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetMetric"
-                  },
-                  {
-                    "$ref" : "#/definitions/SetOspfMetricType"
-                  }
-                ]
+                "$ref" : "#/definitions/Statement"
               }
+            }
+          },
+          "title" : null,
+          "required" : [
+            "class"
+          ]
+        },
+        "BooleanExpr" : {
+          "type" : "object",
+          "additionalProperties" : false,
+          "properties" : {
+            "class" : {
+              "type" : "string",
+              "enum" : [
+                null
+              ],
+              "default" : null
             }
           },
           "title" : null,
@@ -3011,65 +2918,7 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
               "type" : "string"
             },
             "statement" : {
-              "oneOf" : [
-                {
-                  "$ref" : "#/definitions/CallStatement"
-                },
-                {
-                  "$ref" : "#/definitions/If"
-                },
-                {
-                  "$ref" : "#/definitions/RetainCommunity"
-                },
-                {
-                  "$ref" : "#/definitions/SetIsisLevel"
-                },
-                {
-                  "$ref" : "#/definitions/SetIsisMetricType"
-                },
-                {
-                  "$ref" : "#/definitions/SetVarMetricType"
-                },
-                {
-                  "$ref" : "#/definitions/BufferedStatement"
-                },
-                {
-                  "$ref" : "#/definitions/SetWeight"
-                },
-                {
-                  "$ref" : "#/definitions/SetNextHop"
-                },
-                {
-                  "$ref" : "#/definitions/SetCommunity"
-                },
-                {
-                  "$ref" : "#/definitions/SetOrigin"
-                },
-                {
-                  "$ref" : "#/definitions/DeleteCommunity"
-                },
-                {
-                  "$ref" : "#/definitions/PrependAsPath"
-                },
-                {
-                  "$ref" : "#/definitions/AddCommunity"
-                },
-                {
-                  "$ref" : "#/definitions/Comment"
-                },
-                {
-                  "$ref" : "#/definitions/SetTag"
-                },
-                {
-                  "$ref" : "#/definitions/SetLocalPreference"
-                },
-                {
-                  "$ref" : "#/definitions/SetMetric"
-                },
-                {
-                  "$ref" : "#/definitions/SetOspfMetricType"
-                }
-              ]
+              "$ref" : "#/definitions/Statement"
             }
           },
           "title" : null,
@@ -3419,23 +3268,6 @@ Also see [example datamodels] (https://github.com/intentionet/batfish/blob/maste
                 "E1",
                 "E2"
               ]
-            }
-          },
-          "title" : null,
-          "required" : [
-            "class"
-          ]
-        },
-        "BooleanExpr" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "class" : {
-              "type" : "string",
-              "enum" : [
-                null
-              ],
-              "default" : null
             }
           },
           "title" : null,
