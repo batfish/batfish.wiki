@@ -1,43 +1,63 @@
 
-Batfish is structured as a service that may be hosted locally or on a remote machine. The service can be accessed via RESTful APIs using any client language. Java and Python clients are included in the repository.
+Batfish runs as a service that can be accessed via RESTful APIs. Java and Python clients are included in the repository. 
 
-This page provides instructions on installing and running the service. Go [here] (https://github.com/arifogel/batfish/wiki/Java-client) for instructions on the Java client, and [here] (https://github.com/arifogel/batfish/wiki/Python-client) for the Python client. 
+Instructions on building and running the service are below. Go [here] (https://github.com/arifogel/batfish/wiki/Java-client) for the Java client, and [here] (https://github.com/arifogel/batfish/wiki/Python-client) for the Python client. 
 
-Except where otherwise noted, everything in this repository is provided under the terms of the Apache 2.0 License.
+######Cygwin: Read [Cygwin notes] (#cygwin-notes) first
+######OSX: Read [OSX notes] (#osx-notes) first
 
-######Cygwin: Read README.CYGWIN before continuing
-######OSX: Read README.OSX before continuing
-
-###Prerequisites
+### Prerequisites
   - ant
   - Java 8 JDK
-  - python
   - z3 (instructions below)
 
 ### Installation steps
 
-*After any step involving modifications to .bashrc or equivalent, make sure to reload your shell or take other action to load the changes.*
+1. Clone batfish
+  - git clone https://github.com/intentionet/batfish.git
+  - cd batfish
 
-1. Install z3 - use master branch
-  - git clone https://github.com/Z3Prover/z3
-  - cd z3
-  - python scripts/mk_make.py --java
-  - cd build
-  - make -j<number-of-jobs>
-  - make install # as administrator (sudo or whatever)
+2. Installing z3
 
-2. Clone batfish
-  - git clone https://github.com/arifogel/batfish.git
+   Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below. 
+       
+   ##### ubuntu 14.04
+   - sudo tools/install_z3_ubuntu_14.04.sh /usr
 
-3. Prepare your environment by adding the following to your .bashrc or equivalent
-  - source <batfish-root>/tools/batfish_functions.sh
+   ##### ubuntu 16.04
+   - sudo apt-get install gcc g++ make automake autoconf libtool 
+   - sudo tools/install_z3_ubuntu_16.04.sh /usr
 
-    Sourcing batfish_functions.sh will give your shell access to batfish functions. You may prefer to source it manually if you do not want to clutter up your environment in every interactive bash session.
+   ##### 64-bit centos/RHEL 6.7 (and up): 
+   - sudo yum install gcc g++ make automake autoconf libtool
+   - install python 2.7 if it is not already there
+   - sudo tools/install_z3_rhel_x86_64.sh /usr
+
+   ##### OSX
+   - sudo tools/install_z3_osx.sh
+ 
+   ##### Cygwin
+   - install _both_ 32- and 64-bit "Visual C++ Redistributable for Visual Studio 2012 Update 4" from [here] (https://www.microsoft.com/en-us/download/details.aspx?id=30679)
+   - under a Cygwin shell _as administrator_: tools/install_z3_cygwin.sh
+
+   ##### Manual instructions (run in a different directory)
+   - git clone https://github.com/Z3Prover/z3
+   - git checkout z3-4.5.0
+   - cd z3
+   - python scripts/mk_make.py --java
+   - cd build
+   - make -j<number-of-jobs>
+   - make install # as administrator (sudo or whatever)
+
+3. Give your shell access to batfish functions
+  - source tools/batfish_functions.sh
+
+    Include this command in your .bashrc or equivalent or run it manually each time.
 
 4. Compile batfish
   - batfish_build_all
 
-    This command runs 'ant' in each batfish project directory with corresponding args. You can clean all generated output with 'batfish_build_all distclean'.
+    To clean all generated output, run 'batfish_build_all distclean'.
 
 5. Run tests from the root of the batfish repository
   - allinone -cmdfile tests/java/commands
@@ -52,3 +72,37 @@ Except where otherwise noted, everything in this repository is provided under th
 7. Explore using a client
 
    Once the service is running, you can use either the Java client or Python scripts to analyze your configurations. 
+
+***
+
+### OSX notes
+
+Do the following before doing anything
+
+1. Install XCode from Apple Store
+
+2. Install Homebrew and GNU utilities. Follow [these steps] (https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'
+
+KNOWN ISSUE: Open a fresh terminal after step 2, or the utilities you installed will not be on the path
+
+***
+
+### Cygwin notes
+
+Do the following before building Batfish
+
+1. Install [GNU parallel] (https://www.gnu.org/software/parallel/)
+    - Extract
+    - ./configure
+    - make
+    - make install
+
+
+2. Handling symlinks and line-endings
+
+   Java (and therefore ant) under Cygwin does not understand symlinks, and Windows uses different line endings. To handle these differences gracefully, add the following lines to the [core] section of ~/.gitconfig (global settings) or .git/config (repository settings):
+
+         symlinks = true
+         autocrlf = false
+
+
