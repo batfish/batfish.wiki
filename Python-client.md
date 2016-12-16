@@ -17,7 +17,7 @@ Python-based analysis can be done either interactively or non-interactively. A s
 You may use the following sequence to analyze your configurations.
 
 1. Import Batfish's python module
-   - from org.batfish.client.commands import *
+   - from pybatfish.client.commands import *
 
 2. Point the client to where the Batfish service is running
    - bf_session.coordinatorHost = \<service host>
