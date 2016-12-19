@@ -2,17 +2,14 @@ Using Python to analyze configurations requires access to a running Batfish serv
 
 Python-based analysis can be done either interactively or non-interactively. A sequence of commands that you might use for interactive analysis are below. For non-interactive analysis, the same commands can be embedded in any Python script. See the [Python demo] (https://github.com/arifogel/batfish/blob/master/demos/python/commands.py) for an example script.
 
-### Prerequisites
+### Installation
 
-1. Install the dependencies (e.g., using pip):
-   - requests
-   - requests_toolbelt
+The simplest way is to run the following from the top-level directory of the repository:
+   - pip install projects/pybatfish
 
-2. Ensure that your PYTHONPATH variable includes the root folder for Batfish's python module (or put Batfish's module in your default PYTHONPATH). If you used git clone to get the module, this folder will be \<repository_root>/projects/pybatfish. 
+This will install the python module as a site package. If you do not want that, manually install the dependencies using pip (requests and requests_toolbelt) and ensure that projects/pybatfish is in your PYTHONPATH.
 
-   To start the Python interpreter with this folder included in the path, you can run the command pybatfish, after sourcing  \<repository_root>/tools/batfish_functions.sh.
-
-### Commands
+### Common commands
 
 You may use the following sequence to analyze your configurations.
 
@@ -24,29 +21,26 @@ You may use the following sequence to analyze your configurations.
 
    The default is localhost. 
 
-3. See the list of all available commands and get help on using them
-   - bf_help()
-
-4. Upload a "base" testrig
+3. Upload a "base" testrig
    - bf_init_testrig(\<location of testrig>)
 
    The location can be a folder or a zip of that folder. See [here] (https://github.com/arifogel/batfish/wiki/Packaging-testrigs-for-analysis) for how to package a testrig. 
    
    Use \<repository_root>/test_rigs/example if you need an example testrig to play with.
 
-5. Ask a question
+4. Ask a question
   - bf_answer(\<question type>, [param1, [param2] ...])
 
   See [here] (https://github.com/arifogel/batfish/wiki/Questions) for the list of questions you can ask and their parameters. 
 
   See the [Python demo] (https://github.com/arifogel/batfish/blob/master/demos/python/commands.py) for example uses of this command. 
 
-6. Upload a "delta" testrig to enable comparison of two testrigs (e.g., before and after configuration changes)
+5. Upload a "delta" testrig to enable comparison of two testrigs (e.g., before and after configuration changes)
    - bf_init_testrig(\<location of delta testrig>, doDelta=True)
 
    Delta testrigs are packaged in the same way as base testrigs (see above). You may include all the files or only those that have changed. 
 
-7. Any question that you can ask about the base testrig can be asked about the delta testrig
+6. Any question that you can ask about the base testrig can be asked about the delta testrig
   - bf_answer(\<question type>, doDelta=True, [param1, [param2] ...])
 
 7. Ask a question about the delta testrig
@@ -73,3 +67,16 @@ You may use the following sequence to analyze your configurations.
    - bf_init_environment(nodeBlacklist=[{"hostname" : "\<name>"}])
 
    The paramters interfaceBlacklist and nodeBlacklist can be used together as well.
+
+### Other tips 
+
+- To list all available commands and get help on usage
+   - bf_help()
+   - bf_help_advanced()
+   - help(func_name)
+
+- To pretty print answers
+  - bf_set_pretty_print_answers(True)
+
+
+
