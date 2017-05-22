@@ -60,7 +60,7 @@ Instructions on building and running the service are below. Go [here] (https://g
     To clean all generated output, run 'batfish_build_all distclean'.
 
 5. Run tests from the root of the batfish repository
-  - allinone -cmdfile tests/java/commands
+  - allinone -cmdfile tests/basic/commands
 
 6. Run the batfish service
   - allinone -runclient false
