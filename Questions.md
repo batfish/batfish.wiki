@@ -1,77 +1,77 @@
 #Question categories
 
-  - [Questions about configuration of individual nodes] (#questions-about-configuration-of-individual-nodes)
-  - [Questions about consistency of configuration across nodes] (#questions-about-consistency-of-configuration-across-nodes)
-  - [Questions about RIBs and FIBs] (#questions-about-ribs-and-fibs)
-  - [Miscellaneous] (#miscellaneous)
+  - [Questions about configuration of individual nodes](#questions-about-configuration-of-individual-nodes)
+  - [Questions about consistency of configuration across nodes](#questions-about-consistency-of-configuration-across-nodes)
+  - [Questions about RIBs and FIBs](#questions-about-ribs-and-fibs)
+  - [Miscellaneous](#miscellaneous)
 
 
 ## Questions about configuration of individual nodes
-[AclReachability(aclNameRegex, nodeRegex)] (#aclreachability)
+[AclReachability(aclNameRegex, nodeRegex)](#aclreachability)
  * Identifies unreachable lines in ACLs.
 
-[IsisLoopbacks(nodeRegex)] (#isisloopbacks)
+[IsisLoopbacks(nodeRegex)](#isisloopbacks)
  * Lists which loopbacks interfaces are being announced into ISIS.
 
-[Nodes(nodeRegex, nodeType, summary)] (#nodes)
+[Nodes(nodeRegex, nodeType, summary)](#nodes)
  * Outputs the configuration of nodes in the network.
 
-[NodesPath(paths)] (#nodespath)
+[NodesPath(paths)](#nodespath)
  * Runs JsonPath <https://github.com/jayway/JsonPath> queries on the JSON
 data model that is the output of the 'Nodes' question.
 
-[OspfLoopbacks(nodeRegex)] (#ospfloopbacks)
+[OspfLoopbacks(nodeRegex)](#ospfloopbacks)
  * Lists which loopbacks interfaces are being announced into OSPF.
 
-[SelfAdjacencies(nodeRegex)] (#selfadjacencies)
+[SelfAdjacencies(nodeRegex)](#selfadjacencies)
  * Outputs cases where two interfaces on the same node are in the same
 subnet.
 
-[UndefinedReferences(nodeRegex)] (#undefinedreferences)
+[UndefinedReferences(nodeRegex)](#undefinedreferences)
  * Outputs cases where undefined structures (e.g., ACL, routemaps) are
 referenced.
 
-[UnusedStructures(nodeRegex)] (#unusedstructures)
+[UnusedStructures(nodeRegex)](#unusedstructures)
  * Outputs cases where structures (e.g., ACL, routemaps) are defined but not
 used.
 
 ## Questions about consistency of configuration across nodes
-[BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)] (#bgpsessioncheck)
+[BgpSessionCheck(foreignBgpGroups, node1Regex, node2Regex)](#bgpsessioncheck)
  * Checks if BGP sessions are correctly configured.
 
-[CompareSameName(namedStructType, nodeRegex, singletons)] (#comparesamename)
+[CompareSameName(namedStructType, nodeRegex, singletons)](#comparesamename)
  * Compares named structures with identical names across multiple nodes.
 
-[IpsecVpnCheck(node1Regex, node2Regex)] (#ipsecvpncheck)
+[IpsecVpnCheck(node1Regex, node2Regex)](#ipsecvpncheck)
  * Checks if IPSec VPNs are correctly configured.
 
-[Neighbors(neighborType, node1Regex, node2Regex)] (#neighbors)
+[Neighbors(neighborType, node1Regex, node2Regex)](#neighbors)
  * Lists neighbor relationships in the testrig.
 
-[PairwiseVpnConnectivity(node1Regex, node2Regex)] (#pairwisevpnconnectivity)
+[PairwiseVpnConnectivity(node1Regex, node2Regex)](#pairwisevpnconnectivity)
  * Checks if VPN connectivity between pairs of nodes is correctly configured.
 
-[UniqueBgpPrefixOrigination(nodeRegex)] (#uniquebgpprefixorigination)
+[UniqueBgpPrefixOrigination(nodeRegex)](#uniquebgpprefixorigination)
  * Lists cases where the same prefix is originated by multiple BGP speakers.
 
-[UniqueIpAssignments(nodeRegex, verbose)] (#uniqueipassignments)
+[UniqueIpAssignments(nodeRegex, verbose)](#uniqueipassignments)
  * Lists IP addresses that are assigned to multiple interfaces.
 
 ## Questions about RIBs and FIBs
-[BgpAdvertisements(ebgp, ibgp, nodeRegex, prefixRange, received, sent)] (#bgpadvertisements)
+[BgpAdvertisements(ebgp, ibgp, nodeRegex, prefixRange, received, sent)](#bgpadvertisements)
  * Lists BGP adverstisements in the network.
 
-[Reachability(DetailsComing)] (#reachability)
+[Reachability(DetailsComing)](#reachability)
  * Details coming.
 
-[Routes(nodeRegex)] (#routes)
+[Routes(nodeRegex)](#routes)
  * Outputs all routes (RIB) at nodes in the network.
 
-[Traceroute(ingressNode, dscp, dstIp, dstPort, ecn, icmpCode, icmpType, ipProtocol, srcIp, srcPort, stateVar, tcpAck, tcpAck, tcpAck, tcpCwr, tcpEce, tcpFin, tcpPsh, tcpRst, tcpSyn, tcpUrg)] (#traceroute)
+[Traceroute(ingressNode, dscp, dstIp, dstPort, ecn, icmpCode, icmpType, ipProtocol, srcIp, srcPort, stateVar, tcpAck, tcpAck, tcpAck, tcpCwr, tcpEce, tcpFin, tcpPsh, tcpRst, tcpSyn, tcpUrg)](#traceroute)
  * Perform a traceroute.
 
 ## Miscellaneous
-[Assert(assertions)] (#assert)
+[Assert(assertions)](#assert)
  * Checks assertions.
 
 
