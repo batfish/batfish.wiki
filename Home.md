@@ -1,14 +1,14 @@
 These Wiki pages provide information for users and developers of Batfish. 
 
 * Getting started
-   - [Building and running Batfish service] (https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
-   - [Java client] (https://github.com/batfish/batfish/wiki/Java-client)
-   - [Python client] (https://github.com/batfish/batfish/wiki/Python-client)
+   - [Building and running Batfish service](https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
+   - [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client)
+   - [Python client](https://github.com/batfish/batfish/wiki/Other-clients)
 
 * For users
-   - [Packaging a testrig for analysis] (https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
-   - [Questions] (https://github.com/batfish/batfish/wiki/Questions)
-   - [Datamodel] (https://github.com/batfish/batfish/wiki/Datamodel)
+   - [Packaging a testrig for analysis](https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
+   - [Questions](https://github.com/batfish/batfish/wiki/Questions)
+   - [Datamodel](https://github.com/batfish/batfish/wiki/Datamodel)
 
 * For developers
    - Coming soon!
