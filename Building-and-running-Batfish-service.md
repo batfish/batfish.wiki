@@ -1,10 +1,11 @@
 
-Batfish runs as a service that can be accessed via RESTful APIs. Java and Python clients are included in the repository. 
+Batfish runs as a service that can be accessed via RESTful APIs. A [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) is bundled in the repository, and [other clients](https://github.com/batfish/batfish/wiki/Other-clients) are also available. 
 
-Instructions on building and running the service are below. Go [here] (https://github.com/arifogel/batfish/wiki/Java-client) for the Java client, and [here] (https://github.com/arifogel/batfish/wiki/Python-client) for the Python client. 
+This page contains instructions on building and running the service.
 
-######Cygwin: Read [Cygwin notes] (#cygwin-notes) first
-######OSX: Read [OSX notes] (#osx-notes) first
+**Cygwin:** Read [Cygwin notes](#cygwin-notes) first
+
+**OSX:** Read [OSX notes](#osx-notes) first
 
 ### Prerequisites
   - ant
@@ -37,7 +38,7 @@ Instructions on building and running the service are below. Go [here] (https://g
    - sudo tools/install_z3_osx.sh
  
    ##### Cygwin
-   - install _both_ 32- and 64-bit "Visual C++ Redistributable for Visual Studio 2012 Update 4" from [here] (https://www.microsoft.com/en-us/download/details.aspx?id=30679)
+   - install _both_ 32- and 64-bit "Visual C++ Redistributable for Visual Studio 2012 Update 4" from [here](https://www.microsoft.com/en-us/download/details.aspx?id=30679)
    - under a Cygwin shell _as administrator_: tools/install_z3_cygwin.sh
 
    ##### Manual instructions (run in a different directory)
@@ -81,7 +82,7 @@ Do the following before doing anything
 
 1. Install XCode from Apple Store
 
-2. Install Homebrew and GNU utilities. Follow [these steps] (https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'
+2. Install Homebrew and GNU utilities. Follow [these steps](https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'
 
 KNOWN ISSUE: Open a fresh terminal after step 2, or the utilities you installed will not be on the path
 
@@ -91,7 +92,7 @@ KNOWN ISSUE: Open a fresh terminal after step 2, or the utilities you installed 
 
 Do the following before building Batfish
 
-1. Install [GNU parallel] (https://www.gnu.org/software/parallel/)
+1. Install [GNU parallel](https://www.gnu.org/software/parallel/)
     - Extract
     - ./configure
     - make
