@@ -19,7 +19,7 @@ testrig _[top-level folder]_
 
 ***
 
-See the [example testrig] (https://github.com/arifogel/batfish/tree/master/test_rigs/example) in the repository for an example. For convenience, this folder contains some extra files that are not used by Batfish.
+See the [example testrig](https://github.com/arifogel/batfish/tree/master/test_rigs/example) in the repository for an example. For convenience, this folder contains some extra files that are not used by Batfish.
 
 When you supply the testrig as a zipped file the top-level folder (called "testrig" above) should be part of the zip archive. 
 
