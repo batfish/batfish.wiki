@@ -1,4 +1,4 @@
-This page provides instructions on using the Java client in the repository to consume Batfish analysis. 
+This page provides instructions on using the Java client that is bundled in the repository to consume Batfish analysis. 
 
 Instructions for building the client are the same as [instructions for the service](https://github.com/arifogel/batfish/wiki/Building-and-running-Batfish-service), except that you do not need z3 if the local PC is used only as a client.  
 
