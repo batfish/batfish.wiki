@@ -11,6 +11,8 @@ This page contains instructions on building and running the service.
   - ant
   - Java 8 JDK
   - z3 (instructions below)
+  - python 2.7
+  - wget
 
 ### Installation steps
 
