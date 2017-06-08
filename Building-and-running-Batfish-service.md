@@ -13,6 +13,7 @@ This page contains instructions on building and running the service.
   - z3 (instructions below)
   - python 2.7
   - wget
+  - git
 
 ### Installation steps
 
