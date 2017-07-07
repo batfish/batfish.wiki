@@ -8,7 +8,7 @@ This page contains instructions on building and running the service.
 **OSX:** Read [OSX notes](#osx-notes) first
 
 ### Prerequisites
-  - ant
+  - maven (3.3.9+)
   - Java 8 JDK
   - z3 (instructions below)
   - python 2.7
@@ -61,7 +61,7 @@ This page contains instructions on building and running the service.
 4. Compile batfish
     - batfish_build_all
 
-    To clean all generated output, run 'batfish_build_all distclean'.
+    To clean all generated output, run 'batfish_clean'.
 
 5. Run tests from the root of the batfish repository
     - allinone -cmdfile tests/basic/commands
@@ -85,7 +85,7 @@ Do the following before doing anything
 
 1. Install [XCode from Apple Store](https://itunes.apple.com/us/app/xcode/id497799835)
 
-2. Install Homebrew and GNU utilities. Follow [these steps](https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'
+2. Install Homebrew and GNU utilities. Follow [these steps](https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'. If you don't already have it, Maven is available via `brew install maven` as well.
 
 KNOWN ISSUE: Open a fresh terminal after step 2, or the utilities you installed will not be on the path
 
