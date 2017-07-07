@@ -108,3 +108,25 @@ Do the following before building Batfish
 
         symlinks = true
         autocrlf = false
+
+# Coding Batfish in an IDE
+
+We have provided default projects for both Eclipse and IntelliJ IDEs.
+
+## Eclipse:
+
+1. Ensure that `batfish_build_all` has run successfully on the command line before opening Eclipse.
+1. Open Eclipse
+1. Open the project (`File` > `Open Projects from Filesystem`) dialog.
+1. In that dialog, choose the `projects` folder in cloned git repository as the source `Directory`. Eclipse should autodetect several nested projects, including `projects/allinone`, `projects/batfish`, ...
+1. Click `Finish`. Now wait as Eclipse rebuilds the project in several rounds, with the number of build errors varying wildly. Eventually, it should finish compiling with zero or few warnings, and no errors.
+
+## IntelliJ:
+
+1. Ensure that `batfish_build_all` has run successfully on the command line before opening IntelliJ.
+1. Open IntellJ and choose `Open` (from the main splash screen) or `File` > `Open` (from the IDE).
+1. In the file dialog that results, choose the `batfish` directory that is the root of the cloned git repository. This should open an IntelliJ IDE window, and under the `Project` view (top left by default) you should see `projects [batfish-parent]` and several bold modules (`allinone`, `batfish`, ...) underneath it.
+1. Right-click on `projects [batfish-parent]` and choose `Maven` > `Reimport`. Then choose `Build` > `Build Project` from the menu bar. Hopefully, this should compile without errors.
+
+Please send bug reports for these instructions to dan@intentionet.com.
+
