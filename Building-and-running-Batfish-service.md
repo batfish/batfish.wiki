@@ -126,7 +126,19 @@ We have provided default projects for both Eclipse and IntelliJ IDEs.
 1. Ensure that `batfish_build_all` has run successfully on the command line before opening IntelliJ.
 1. Open IntellJ and choose `Open` (from the main splash screen) or `File` > `Open` (from the IDE).
 1. In the file dialog that results, choose the `batfish` directory that is the root of the cloned git repository. This should open an IntelliJ IDE window, but you will see no code modules.
-1. Open `File` > `Project Structure`, then under `Modules` hit `+` and choose `Import Module`. Choose the `projects` folder inside of `batfish`, choose `Import module from external model` > `Maven`, hit `Next` a few times. It should only want to import `org.batfish:batfish-parent:0.28.1` (or whatever version your project uses). Hit `Finish` to complete importing the modules, and `OK` to close the project structure view.
+1. Add code modules.
+
+    1. Open `File` > `Project Structure`.
+        ![](../screenshots/project_structure_1.png)
+    1. Under `Modules` hit `+` and choose `Import Module`.
+        ![](../screenshots/project_structure_2.png)
+    1. Choose the `projects` folder inside of `batfish`, choose `Import module from external model` > `Maven`; hit `Next`.
+        ![](../screenshots/project_structure_3.png)
+    1. Turn off recursive search and enable automatic updating. Hit `Next`.
+        ![](../screenshots/project_structure_4.png)
+    1. Finally, IntelliJ should only want to import `org.batfish:batfish-parent:0.28.1` (or whatever version your project uses). Hit `Finish` to complete importing the modules, and `OK` to close the project structure view.
+        ![](../screenshots/project_structure_5.png)
+
 1. When complete, back in the IDE under the `Project` view (top left by default) you should see `projects [batfish-parent]` and several bold modules (`allinone`, `batfish`, ...) underneath it.
 1. Right-click on `projects [batfish-parent]` and choose `Maven` > `Reimport`. Then choose `Build` > `Build Project` from the menu bar. Hopefully, this should compile without errors.
 
