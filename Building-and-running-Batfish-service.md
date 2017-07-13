@@ -123,6 +123,10 @@ Note: You must have the m2eclipse plugins installed (often installed by default,
 1. In that dialog, choose the `projects` folder in cloned git repository as the source `Directory`. Eclipse should autodetect several nested projects, including `projects/allinone`, `projects/batfish`, ...
 1. Click `Finish`. Now wait as Eclipse rebuilds the project in several rounds, with the number of build errors varying wildly. Eventually, it should finish compiling with zero or few warnings, and no errors.
 
+When running `org.batfish.allinone.Main` via Eclipse, you will need to add some settings to set up the environment correctly:
+
+* VM Arguments: `-DbatfishQuestionPluginDir=${workspace_loc:/question}/target`
+
 ## IntelliJ:
 
 1. Ensure that `batfish_build_all` has run successfully on the command line before opening IntelliJ.
