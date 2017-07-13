@@ -115,6 +115,8 @@ We have provided default projects for both Eclipse and IntelliJ IDEs.
 
 ## Eclipse:
 
+Note: You must have the m2eclipse plugins installed (often installed by default, but not always)
+
 1. Ensure that `batfish_build_all` has run successfully on the command line before opening Eclipse.
 1. Open Eclipse
 1. Open the project (`File` > `Open Projects from Filesystem`) dialog.
