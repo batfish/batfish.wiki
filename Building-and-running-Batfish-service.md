@@ -129,6 +129,6 @@ When running `org.batfish.allinone.Main` via Eclipse, you will need to add some 
 
 ## IntelliJ:
 
-See the dedicated page for [IntelliJ].
+See the dedicated page for [IntelliJ](IntelliJ).
 
 Please send bug reports for these instructions to dan@intentionet.com.
