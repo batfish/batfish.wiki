@@ -1,5 +1,5 @@
 
-Batfish runs as a service that can be accessed via RESTful APIs. A [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) is bundled in the repository, and [other clients](https://github.com/batfish/batfish/wiki/Other-clients) are also available. 
+Batfish runs as a service that can be accessed via RESTful APIs. A [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) is bundled in the repository, and [other clients](https://github.com/batfish/batfish/wiki/Other-clients) are also available.
 
 This page contains instructions on building and running the service.
 
@@ -23,23 +23,23 @@ This page contains instructions on building and running the service.
 
 2. Installing z3
 
-    Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below. 
-       
+    Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below.
+
     ##### ubuntu 14.04
     - sudo tools/install_z3_ubuntu_14.04.sh /usr
 
     ##### ubuntu 16.04
-    - sudo apt-get install gcc g++ make automake autoconf libtool 
+    - sudo apt-get install gcc g++ make automake autoconf libtool
     - sudo tools/install_z3_ubuntu_16.04.sh /usr
 
-    ##### 64-bit centos/RHEL 6.7 (and up): 
+    ##### 64-bit centos/RHEL 6.7 (and up):
     - sudo yum install gcc g++ make automake autoconf libtool
     - install python 2.7 if it is not already there
     - sudo tools/install_z3_rhel_x86_64.sh /usr
 
     ##### OSX
     - sudo tools/install_z3_osx.sh
- 
+
     ##### Cygwin
     - install _both_ 32- and 64-bit "Visual C++ Redistributable for Visual Studio 2012 Update 4" from [here](https://www.microsoft.com/en-us/download/details.aspx?id=30679)
     - under a Cygwin shell _as administrator_: tools/install_z3_cygwin.sh
@@ -70,12 +70,12 @@ This page contains instructions on building and running the service.
     - allinone -runclient false
 
     Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
-  
+
     The service will create a folder called 'containers' where it stored the submitted configurations as well as analysis output.
 
 7. Explore using a client
 
-    Once the service is running, you can use either the Java client or Python scripts to analyze your configurations. 
+    Once the service is running, you can use either the Java client or Python scripts to analyze your configurations.
 
 ***
 
@@ -129,24 +129,6 @@ When running `org.batfish.allinone.Main` via Eclipse, you will need to add some 
 
 ## IntelliJ:
 
-1. Ensure that `batfish_build_all` has run successfully on the command line before opening IntelliJ.
-1. Open IntellJ and choose `Open` (from the main splash screen) or `File` > `Open` (from the IDE).
-1. In the file dialog that results, choose the `batfish` directory that is the root of the cloned git repository. This should open an IntelliJ IDE window, but you will see no code modules.
-1. Add code modules.
-
-    1. Open `File` > `Project Structure`.
-        ![](screenshots/project_structure_1.png)
-    1. Under `Modules` hit `+` and choose `Import Module`.
-        ![](screenshots/project_structure_2.png)
-    1. Choose the `projects` folder inside of `batfish`, choose `Import module from external model` > `Maven`; hit `Next`.
-        ![](screenshots/project_structure_3.png)
-    1. Turn off recursive search and enable automatic updating. Hit `Next`.
-        ![](screenshots/project_structure_4.png)
-    1. Finally, IntelliJ should only want to import `org.batfish:batfish-parent:0.28.1` (or whatever version your project uses). Hit `Finish` to complete importing the modules, and `OK` to close the project structure view.
-        ![](screenshots/project_structure_5.png)
-
-1. When complete, back in the IDE under the `Project` view (top left by default) you should see `projects [batfish-parent]` and several bold modules (`allinone`, `batfish`, ...) underneath it.
-1. Right-click on `projects [batfish-parent]` and choose `Maven` > `Reimport`. Then choose `Build` > `Build Project` from the menu bar. Hopefully, this should compile without errors.
+See the dedicated page for [IntelliJ].
 
 Please send bug reports for these instructions to dan@intentionet.com.
-
