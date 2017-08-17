@@ -58,6 +58,8 @@ Ensure that `batfish_build_all` has run successfully on the command line before 
 1. When complete, back in the IDE under the `Project` view (top left by default) you should see `projects [batfish-parent]` and several bold modules (`allinone`, `batfish`, ...) underneath it.
 1. Right-click on `projects [batfish-parent]` and choose `Maven` > `Reimport`. Then choose `Build` > `Build Project` from the menu bar. Hopefully, this should compile without errors.
 
+If you see an outofmemory error during compilation, increase the heap size `Preferences` > `Build, ..` > `Compiler` and edit `Build process heap size`, increase to 1024 MB or more
+
 ## 4. Running Batfish from inside IntelliJ
 
 Often, users want to run the command-line utilities (such as `allinone`) from within the IDE. We ship a default `Allinone` configuration that runs the coordinator and worker in client mode.
