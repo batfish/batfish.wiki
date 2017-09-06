@@ -1,6 +1,6 @@
-This file contains (possibly outdated) notes for batfish developers.
+# (Possibly outdated) notes for Batfish developers.
 
-## Adding new information to the datamodel 
+### Adding new information to the datamodel 
 
 Batfish focuses on parsing information that it needs for its analysis. Its vendor-independent datamodel thus may not have all the information that the configuration files contain.  This section explains how to add new information to the datamodel using interface MTU for Cisco files as an example.
 
