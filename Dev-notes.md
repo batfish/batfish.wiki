@@ -1,4 +1,4 @@
-# (Possibly outdated) notes for Batfish developers.
+# Some notes for Batfish developers.
 
 ### Adding new information to the datamodel 
 
