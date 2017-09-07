@@ -35,8 +35,23 @@ Small but important note:  the getName() method in your subclass of Question mus
 
 ## Adding parsing for a new vendor
 
-Coming soon ....
+An outline of the steps to add parsing support for a new configuration format is below. Assume that your new format is Netscreen.  The instructions below are high-level; look at existing examples for more guidance; Mrv is a particularly simple example, and Cisco is a particularly complex one. 
 
+1. Write grammar files (*.g4) in src/main/antlr4/org/batfish/grammar/netscreen. You should create at least two files, NetscreenLexer.g4 and NetscreenParser.g4, which correspond to the lexer and the parser. For modularity, portions of parsing can be included in other files that are imported by the main file. 
+
+2. In src/main/java/org/batfish/representation/netscreen, create a class called NetscreenConfiguration that extends VendorConfiguration. This class, which can be sparse in the beginning, should eventually capture the vendor-specific data model and have a method called toVendorIndependentConfiguration() to convert it to vendor-independent data model.
+
+3. Compile (e.g., using batfish_build_all), which will generate the necessary Java files needed for steps below. 
+
+4. Create NetscreenCombinedParser and NetscreenControlPlaneExtractor classes in src/main/java/org/batfish/grammar/netscreen. The former is mostly boiler plate. The latter is where you are pulling out the information recovered by the parser and storing in the (vendor-specific data model of) a NetscreenConfiguration object. 
+
+5. Add NETSCREEN to the enum of configuration formats in ConfigurationFormat.java
+
+6. In VendorConfigurationFormatDetector.java, add a function checkNetscreen() that is able to judge if a given file is Netscreen based on its content and call this function from identifyConfigurationFormat(). 
+
+7. Add a case for your format to the switch statement in the call() function of ParseVendorConfigurationJob.java. 
+
+That is it; you are done now. If you did everything right, given a file with Netscreen format, it should be parsed and converted to vendor-specific data model and then to the vendor-independent data model. (As with any complex task, we recommend that doing the bare minimum in each code file and get the pipeline working on a very simple file and then extend the bits.)
 
 ## Generating the questions wiki 
 
