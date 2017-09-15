@@ -31,7 +31,7 @@ idea.max.intellisense.file.length=500000
 # if code assistance is enabled. Remove this property or set to very large number if you need
 # code assistance for any files available regardless their size.
 #---------------------------------------------------------------------
-idea.max.intellisense.filesize=25000
+idea.max.intellisense.filesize=50000
 ```
 
 ## 3. Import the Batfish Maven project
