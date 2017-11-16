@@ -18,7 +18,7 @@ This page contains instructions on building and running the service.
 ### Installation steps
 
 1. Clone batfish
-    - git clone https://github.com/intentionet/batfish.git
+    - git clone https://github.com/batfish/batfish.git
     - cd batfish
 
 2. Installing z3
