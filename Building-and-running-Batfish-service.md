@@ -125,7 +125,6 @@ Note: You must have the m2eclipse plugins installed (often installed by default,
 
 When running `org.batfish.allinone.Main` via Eclipse, you will need to add some settings to set up the environment correctly:
 
-* VM Arguments: `-DbatfishQuestionPluginDir=${workspace_loc:/question}/target`
 * WINDOWS ONLY: Also add '-Djline.terminal=none' (without quotes) to default VM arguments.
 
 ## IntelliJ:
