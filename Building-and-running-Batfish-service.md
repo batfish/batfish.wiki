@@ -71,6 +71,9 @@ This page contains instructions on building and running the service.
 
     Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
 
+    The service can be directed to provide a library of questions to the clients by passing in the argument '-
+coordinatorargs "-templatedirs <questions_dir>"', where '<questions_dir>' contains the questions.
+
     The service will create a folder called 'containers' where it stored the submitted configurations as well as analysis output.
 
 7. Explore using a client
