@@ -11,4 +11,5 @@ These Wiki pages provide information for users and developers of Batfish.
    - [Datamodel](https://github.com/batfish/batfish/wiki/Datamodel)
 
 * For developers
+   - [Coding Batfish in an IDE](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
    - [Dev notes](https://github.com/batfish/batfish/wiki/Dev-notes)
