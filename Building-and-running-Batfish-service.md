@@ -9,7 +9,7 @@ This page contains instructions on building and running the service.
 
 ### Prerequisites
   - maven (3.3.9+)
-  - Java 8 JDK
+  - Java 8 JDK (make sure you have Java 8 - step 4 fails with Java 10, untested with Java 9)
   - z3 (instructions below)
   - python 2.7
   - wget
