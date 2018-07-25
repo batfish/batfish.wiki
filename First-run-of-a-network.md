@@ -1,4 +1,11 @@
-Out of the box Batfish supports many vendors, devices, protocols, and other configuration, however it is possible that *your network* uses a feature or a variant that is not fully supported. When this happens, the `init-snapshot` command will report that some files contained unrecognized lines.
+Out of the box Batfish supports many vendors, devices, protocols, and other configuration, however it is possible that *your network* uses a feature or a variant that is not fully supported. When this happens, the `init-testrig` command will report that some files contained unrecognized lines. For example:
+
+```
+STATISTICS
+  Parsing results:
+    Parsed successfully: 27
+    Contained unrecognized line(s): 3
+```
 
 To see more information about the parse status of the network, use the `get initinfo` command to see more detail.
 
