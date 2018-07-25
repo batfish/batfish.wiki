@@ -44,12 +44,6 @@ The host json files contain basic information about the hosts attached to the ne
 
 ### Format for the topology file
 
-Batfish can take the topology file in two formats:
+Batfish can take the topology file JSON format:
 
-1. JSON 
-  
-   This format has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/arifogel/batfish/tree/master/test_rigs/example/example-topology.json) for an example. Your file name should be topology.net for it to be considered by Batfish.
-
-2. GNS3 Format
-
-   Batfish can parse the topology from the 'topology.net' file inside a GNS3 Project (tested with version 0.8.7, not known to work with 1.0+). See [this file](https://github.com/arifogel/batfish/tree/master/test_rigs/example/gns-network.net) for an example. Your file name should be topology.net for it to be considered by Batfish.
+   The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/arifogel/batfish/tree/master/test_rigs/example/example-topology.json) for an example. Your file name should be topology.json for it to be considered by Batfish.
