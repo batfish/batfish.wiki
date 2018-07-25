@@ -10,7 +10,7 @@ STATISTICS
 To see more information about the parse status of the network, use the `get initinfo` command to see more detail.
 
 ```
-    RedFlag MISCELLANEOUS : Unrecognized Line: 11: ip acess-list 10:  (Batfish parser context: [cisco_configuration]) SUBSEQUENT LINES MAY NOT BE PROCESSED CORRECTLY
+    RedFlag MISCELLANEOUS : Unrecognized Line: 11: ip acess-list typo-in-access-list:  (Batfish parser context: [cisco_configuration]) SUBSEQUENT LINES MAY NOT BE PROCESSED CORRECTLY
 ```
 
 The effect of an unrecognized line is usually local: Batfish's parser has a recovery strategy that aims to skip just the unrecognized line, resuming (correctly) where it left off. However, some parse failures cause large blocks of consecutive lines to be skipped until the parser re-synchronizes at the next top-level construct.
