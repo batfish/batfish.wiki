@@ -74,7 +74,7 @@ This page contains instructions on building and running the service.
     The service can be directed to provide a library of questions to the clients by passing in the argument '-
 coordinatorargs "-templatedirs <questions_dir1>, <questions_dir2>"', where the question directories in the `templatedirs` argument contain the questions.
 
-    The service will create a folder called 'containers' where it stored the submitted configurations as well as analysis output.
+    The service will create a folder called 'containers' where it stores the submitted configurations as well as analysis output.
 
 7. Explore using a client
 
