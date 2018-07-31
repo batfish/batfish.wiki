@@ -71,8 +71,8 @@ This page contains instructions on building and running the service.
 
     Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
 
-    The service can be directed to provide a library of questions to the clients by passing in the argument '-
-coordinatorargs "-templatedirs <questions_dir>"', `questions_dir` can be set to the `questions` directory within the batfish repository.
+    The service can be directed to provide a library of questions to the clients by passing in the argument `-
+coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to the `questions` directory within the batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted configurations as well as analysis output.
 
