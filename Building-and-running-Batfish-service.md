@@ -5,7 +5,7 @@ This page contains instructions on building and running the service.
 
 **Cygwin:** Read [Cygwin notes](#cygwin-notes) first
 
-**OSX:** Read [OSX notes](#osx-notes) first
+**macOS:** Read [macOS notes](#macOS-notes) first
 
 ### Prerequisites
   - Java 8 JDK (make sure you have Java 8 - step 4 fails with Java 10, untested with Java 9)
@@ -37,7 +37,7 @@ This page contains instructions on building and running the service.
     - install python 2.7 if it is not already there
     - sudo tools/install_z3_rhel_x86_64.sh /usr
 
-    ##### OSX
+    ##### macOS
     - sudo tools/install_z3_osx.sh
 
     ##### Cygwin
@@ -82,7 +82,7 @@ coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to 
 
 ***
 
-### OSX notes
+### macOS notes
 
 Do the following before doing anything
 
