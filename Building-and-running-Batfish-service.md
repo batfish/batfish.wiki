@@ -5,7 +5,7 @@ This page contains instructions on building and running the service.
 
 **Cygwin:** Read [Cygwin notes](#cygwin-notes) first
 
-**macOS:** Read [macOS notes](#macOS-notes) first
+**macOS:** Read [macOS notes](#macos-notes) first
 
 ### Prerequisites
   - Java 8 JDK (make sure you have Java 8 - step 4 fails with Java 10, untested with Java 9)
