@@ -25,12 +25,9 @@ This page contains instructions on building and running the service.
 
     Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below.
 
-    ##### ubuntu 14.04
-    - sudo tools/install_z3_ubuntu_14.04.sh /usr
-
-    ##### ubuntu 16.04
+    ##### ubuntu (16.04, 14.04)
     - sudo apt-get install gcc g++ make automake autoconf libtool
-    - sudo tools/install_z3_ubuntu_16.04.sh /usr
+    - sudo tools/install_z3_ubuntu.sh /usr
 
     ##### 64-bit centos/RHEL 6.7 (and up):
     - sudo yum install gcc g++ make automake autoconf libtool
