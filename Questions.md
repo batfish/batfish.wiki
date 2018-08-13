@@ -1,3 +1,4 @@
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/questions?pixel&useReferer)
 #Question categories
 
   - [Questions about configuration of individual nodes](#questions-about-configuration-of-individual-nodes)
