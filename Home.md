@@ -1,5 +1,5 @@
 These Wiki pages provide information for users and developers of Batfish.
-[![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki?pixel&useReferer)]
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki?pixel&useReferer)
 
 * Getting started
    - [Building and running Batfish service](https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
