@@ -8,9 +8,8 @@ This page contains instructions on building and running the service.
 **macOS:** Read [macOS notes](#macos-notes) first
 
 ### Prerequisites
-  - Java 8 JDK (make sure you have Java 8 - step 4 fails with Java 10, untested with Java 9)
+  - Java 8 JDK (untested with Java 9, and known incompatibilities with Java 10)
   - maven (3.3.9+)
-  - z3 (instructions below)
   - python 2.7
   - wget
   - git
@@ -22,6 +21,8 @@ This page contains instructions on building and running the service.
     - cd batfish
 
 2. Installing z3
+
+    ** Simpler instructions coming** 
 
     Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below.
 
@@ -58,7 +59,7 @@ This page contains instructions on building and running the service.
 4. Compile batfish
     - batfish_build_all
 
-    To clean all generated output, run 'batfish_clean'.
+    To cleaning all generated output and rebuild, you can use 'batfish_rebuild_all'.
 
 5. Run tests from the root of the batfish repository
     - allinone -cmdfile tests/basic/commands
@@ -70,11 +71,11 @@ This page contains instructions on building and running the service.
 
     The service can be directed to provide a library of questions to the clients by passing in the argument `-coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to the `questions` directory within the batfish repository.
 
-    The service will create a folder called 'containers' where it stores the submitted configurations as well as analysis output.
+    The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
 
 7. Explore using a client
 
-    Once the service is running, you can use either the Java client or Python scripts to analyze your configurations.
+    Once the service is running, you can use either the in-built Java client or [pybatfish](https://github.com/batfish/pybatfish) to analyze your network.
 
 ***
 
