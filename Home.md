@@ -11,6 +11,6 @@ These Wiki pages provide information for users and developers of Batfish.
    - [First run of a network](https://github.com/batfish/batfish/wiki/First-run-of-a-network)
 
 * For developers
-   - [Coding Batfish in an IDE](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
+   - [IDE setup tips for Batfish](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
    - [Dev notes](https://github.com/batfish/batfish/wiki/Dev-notes)
-   - [IntelliJ IDE notes] (https://github.com/batfish/batfish/wiki/IntelliJ)
+   - [IntelliJ IDE notes](https://github.com/batfish/batfish/wiki/IntelliJ)
