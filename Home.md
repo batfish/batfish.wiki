@@ -13,3 +13,4 @@ These Wiki pages provide information for users and developers of Batfish.
 * For developers
    - [Coding Batfish in an IDE](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
    - [Dev notes](https://github.com/batfish/batfish/wiki/Dev-notes)
+   - [IntelliJ IDE notes] (https://github.com/batfish/batfish/wiki/IntelliJ)
