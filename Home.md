@@ -7,7 +7,7 @@ These Wiki pages provide information for users and developers of Batfish.
    - [Other clients](https://github.com/batfish/batfish/wiki/Other-clients)
 
 * For users
-   - [Packaging a testrig for analysis](https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
+   - [Packaging a snapshot for analysis](https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
    - [First run of a network](https://github.com/batfish/batfish/wiki/First-run-of-a-network)
 
 * For developers
