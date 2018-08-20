@@ -21,10 +21,6 @@ This page contains instructions on building and running the service.
 
 2. Installing z3
 
-    ** Simpler instructions coming** 
-
-    Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below.
-
     ##### macOS, ubuntu (16.04, 14.04)
     - sudo tools/install_z3.sh
 
@@ -33,7 +29,7 @@ This page contains instructions on building and running the service.
     - unpack
     - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
 
-    ##### Manual instructions
+    ##### Manual instructions (Experts only)
     - git clone https://github.com/batfish/z3
     - cd z3
     - git checkout z3-4.5.0
