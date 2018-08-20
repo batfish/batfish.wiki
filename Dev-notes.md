@@ -53,14 +53,3 @@ An outline of the steps to add parsing support for a new configuration format is
 
 That is it; you are done now. If you did everything right, given a file with Netscreen format, it should be parsed and converted to vendor-specific data model and then to the vendor-independent data model. (As with any complex task, we recommend that doing the bare minimum in each code file and get the pipeline working on a very simple file and then extend the bits.)
 
-## Generating the questions wiki 
-
-The page https://github.com/batfish/batfish/wiki/Questions has documentation on the questions we currently have. 
-
-It is automatically generated from comments in question files using the script in projects/pybatfish/org/batfish/questions_page/questions_page.py. The comment format is at the top of the script.
-
-running 'batfish_wiki_questions' (after sourcing tools/batfish_functions.sh) will generate the markdown page. this function assumes that 
-  - the batfish.wiki repository is cloned parallel to the batfish repository
-  - question files are in the folder projects/questions/src
-
-the generation script recursively scans for all files with valid comments in the folder. (it can be given multiple folders to scan.)
