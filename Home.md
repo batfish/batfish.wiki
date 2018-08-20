@@ -9,7 +9,6 @@ These Wiki pages provide information for users and developers of Batfish.
 * For users
    - [Packaging a testrig for analysis](https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
    - [First run of a network](https://github.com/batfish/batfish/wiki/First-run-of-a-network)
-   - [Questions](https://github.com/batfish/batfish/wiki/Questions)
 
 * For developers
    - [Coding Batfish in an IDE](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
