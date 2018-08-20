@@ -16,13 +16,13 @@ This page contains instructions on building and running the service.
 ### Installation steps
 
 1. Clone batfish
-    - git clone https://github.com/batfish/batfish.git
-    - cd batfish
+    - `git clone https://github.com/batfish/batfish.git`
+    - `cd batfish`
 
 2. Installing z3
 
     ##### macOS, ubuntu (16.04, 14.04)
-    - sudo tools/install_z3.sh
+    - `sudo tools/install_z3.sh`
 
     ##### Windows (64-bit only)
     - download https://github.com/batfish/z3/releases/download/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4-windows-x64.zip
@@ -30,30 +30,27 @@ This page contains instructions on building and running the service.
     - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
 
 3. Give your shell access to batfish functions
-    - source tools/batfish_functions.sh
+    - `source tools/batfish_functions.sh`
 
     Include this command in your .bashrc or equivalent or run it manually each time.
 
 4. Compile batfish
-    - batfish_build_all
+    - `batfish_build_all`
 
-    To cleaning all generated output and rebuild, you can use 'batfish_rebuild_all'.
+    If you need to delete all generated output and rebuild, use `batfish_rebuild_all`.
 
-5. Run tests from the root of the batfish repository
-    - allinone -cmdfile tests/basic/commands
+5. Run the batfish service
+    - `allinone -runclient false`
 
-6. Run the batfish service
-    - allinone -runclient false
-
-    Running with '-runmode interactive' will run the service and bring up the Java client. Running with '-help' will display other options.
+    Running with `-runmode interactive` will run the service and bring up the Java client. Running with `-help` will display other options.
 
     The service can be directed to provide a library of questions to the clients by passing in the argument `-coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to the `questions` directory within the batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
 
-7. Explore using a client
+6. Explore using a client
 
-    Once the service is running, you can use either the in-built Java client or [pybatfish](https://github.com/batfish/pybatfish) to analyze your network.
+    Once the service is running, you can use either the in-built Java client or one of the [other clients](https://github.com/batfish/batfish/wiki/Python-and-other-clients) to analyze your network.
 
 ***
 
