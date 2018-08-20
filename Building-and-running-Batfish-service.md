@@ -28,10 +28,8 @@ This page contains instructions on building and running the service.
     ##### macOS, ubuntu (16.04, 14.04)
     - sudo tools/install_z3.sh
 
-    ##### Windows (64-bit only)
-    - download https://github.com/batfish/z3/releases/download/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4-windows-x64.zip
-    - unpack
-    - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
+    ##### Cygwin (64-bit only)
+    - under a Cygwin shell _as administrator_: tools/install_z3.sh
 
     ##### Manual instructions
     - git clone https://github.com/batfish/z3
