@@ -1,6 +1,6 @@
 ### Pybatfish
 
-In addition to the built-in Java client, a python client is available. Details can be found here, in the [Pybatfish github repository](https://www.github.com/batfish/pybatfish)
+In addition to the built-in Java client, a python client is available. Details can be found in the [Pybatfish github repository](https://www.github.com/batfish/pybatfish)
 
 ### Intentionet Sage
 
