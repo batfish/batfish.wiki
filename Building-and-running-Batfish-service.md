@@ -10,7 +10,6 @@ This page contains instructions on building and running the service.
 ### Prerequisites
   - Java 8 JDK (untested with Java 9, and known incompatibilities with Java 10)
   - maven (3.3.9+)
-  - python 2.7
   - wget
   - git
 
@@ -26,24 +25,17 @@ This page contains instructions on building and running the service.
 
     Doing this correctly can be tricky. We provide some recommended platform-specific instructions and scripts. If you know what you are doing or your platform is not included below, use the manual method below.
 
-    ##### ubuntu (16.04, 14.04)
-    - sudo apt-get install gcc g++ make automake autoconf libtool
-    - sudo tools/install_z3_ubuntu.sh /usr
+    ##### macOS, ubuntu (16.04, 14.04)
+    - sudo tools/install_z3.sh
 
-    ##### 64-bit centos/RHEL 6.7 (and up):
-    - sudo yum install gcc g++ make automake autoconf libtool
-    - install python 2.7 if it is not already there
-    - sudo tools/install_z3_rhel_x86_64.sh /usr
+    ##### Windows (64-bit only)
+    - download https://github.com/batfish/z3/releases/download/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4-windows-x64.zip
+    - unpack
+    - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
 
-    ##### macOS
-    - sudo tools/install_z3_osx.sh
-
-    ##### Cygwin
-    - install _both_ 32- and 64-bit "Visual C++ Redistributable for Visual Studio 2012 Update 4" from [here](https://www.microsoft.com/en-us/download/details.aspx?id=30679)
-    - under a Cygwin shell _as administrator_: tools/install_z3_cygwin.sh
-
-    ##### Manual instructions (run in a different directory)
-    - git clone https://github.com/Z3Prover/z3
+    ##### Manual instructions
+    - git clone https://github.com/batfish/z3
+    - cd z3
     - git checkout z3-4.5.0
     - cd z3
     - python scripts/mk_make.py --java
