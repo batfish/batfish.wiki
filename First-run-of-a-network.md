@@ -1,4 +1,4 @@
-Out of the box Batfish supports many vendors, devices, protocols, and other configuration, however it is possible that *your network* uses a feature or a variant that is not fully supported. When this happens, the `init-testrig` command will report that some files contained unrecognized lines. For example:
+Out of the box Batfish supports many vendors, devices, protocols, and other configuration, however it is possible that *your network* uses a feature or a variant that is not fully supported. When this happens, the `init-snapshot` command will report that some files contained unrecognized lines. For example:
 
 ```
 STATISTICS
