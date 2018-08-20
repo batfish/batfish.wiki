@@ -94,16 +94,8 @@ KNOWN ISSUE: Open a fresh terminal after step 2, or the utilities you installed 
 
 Do the following before building Batfish
 
-1. Install [GNU parallel](https://www.gnu.org/software/parallel/)
-    - Extract
-    - ./configure
-    - make
-    - make install
+1. Handling line-endings
 
+    Windows uses different line endings. To handle these differences gracefully, add the following lines to the [core] section of ~/.gitconfig (global settings) or .git/config (repository settings):
 
-2. Handling symlinks and line-endings
-
-    Java (and therefore ant) under Cygwin does not understand symlinks, and Windows uses different line endings. To handle these differences gracefully, add the following lines to the [core] section of ~/.gitconfig (global settings) or .git/config (repository settings):
-
-        symlinks = true
         autocrlf = false
