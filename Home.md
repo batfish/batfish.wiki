@@ -7,7 +7,7 @@ These Wiki pages provide information for users and developers of Batfish.
    - [Python & other clients](https://github.com/batfish/batfish/wiki/Python-and-other-clients)
 
 * For users
-   - [Packaging a snapshot for analysis](https://github.com/batfish/batfish/wiki/Packaging-snapshots-for-analysis)
+   - [Packaging snapshots for analysis](https://github.com/batfish/batfish/wiki/Packaging-snapshots-for-analysis)
    - [First run of a network](https://github.com/batfish/batfish/wiki/First-run-of-a-network)
 
 * For developers
