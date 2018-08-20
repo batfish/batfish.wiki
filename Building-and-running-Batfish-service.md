@@ -10,7 +10,7 @@ This page contains instructions on building and running the service.
 ### Prerequisites
   - Java 8 JDK (untested with Java 9, and known incompatibilities with Java 10)
   - maven (3.3.9+)
-  - wget
+  - wget (Linux only)
   - git
 
 ### Installation steps
