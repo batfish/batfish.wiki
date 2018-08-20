@@ -19,7 +19,7 @@ snapshot _[top-level folder]_
 
 ***
 
-See the [example snapshot](https://github.com/arifogel/batfish/tree/master/test_rigs/example) in the repository as an example. For convenience, this folder contains some extra files that are not used by Batfish.
+See the [example snapshot](https://github.com/batfish/batfish/tree/master/networks/example) in the repository as an example. For convenience, this folder contains some extra files that are not used by Batfish.
 
 When you supply the snapshot as a zipped file, the top-level folder (called "snapshot" above) should be part of the zip archive. 
 
@@ -46,4 +46,4 @@ The host json files contain basic information about the hosts attached to the ne
 
 Batfish can take the topology file in JSON format:
 
-   The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/arifogel/batfish/tree/master/test_rigs/example/example-topology.json) for an example. Your file name should be topology.json for it to be considered by Batfish.
+   The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/batfish/batfish/tree/master/networks/example/example-topology.json) for an example. Your file name should be topology.json for it to be considered by Batfish.
