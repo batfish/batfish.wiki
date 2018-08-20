@@ -29,7 +29,7 @@ This page contains instructions on building and running the service.
     - sudo tools/install_z3.sh
 
     ##### Cygwin (64-bit only)
-    - under a Cygwin shell _as administrator_: tools/install_z3.sh
+    - Currently unsupported
 
     ##### Manual instructions
     - git clone https://github.com/batfish/z3
