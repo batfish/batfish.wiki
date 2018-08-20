@@ -7,10 +7,10 @@ These Wiki pages provide information for users and developers of Batfish.
    - [Other clients](https://github.com/batfish/batfish/wiki/Other-clients)
 
 * For users
-   - [Packaging a snapshot for analysis](https://github.com/batfish/batfish/wiki/Packaging-testrigs-for-analysis)
+   - [Packaging a snapshot for analysis](https://github.com/batfish/batfish/wiki/Packaging-snapshots-for-analysis)
    - [First run of a network](https://github.com/batfish/batfish/wiki/First-run-of-a-network)
 
 * For developers
    - [Coding Batfish in an IDE](https://github.com/batfish/batfish/wiki/Coding-Batfish-in-an-IDE)
    - [Dev notes](https://github.com/batfish/batfish/wiki/Dev-notes)
-   - [IntelliJ IDE notes](https://github.com/batfish/batfish/wiki/IntelliJ)
+   - [IntelliJ IDE notes] (https://github.com/batfish/batfish/wiki/IntelliJ)
