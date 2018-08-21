@@ -16,7 +16,7 @@ There are two modes for using Batfish interactively.
      
 Each will bring up an interactive console using which you can analyze configurations. Type 'help' to see the list of available commands. 
 
-The [Java demo](https://github.com/batfish/batfish/blob/master/demos/example/commands) contains an example analysis workflow over the configuration test rig included in the repository. 
+The [Java demo](https://github.com/batfish/batfish/blob/master/demos/example/commands) contains an example analysis workflow over the [`example` network](https://github.com/batfish/batfish/tree/master/networks/example) included in the repository.
 
 ## Non-interactive (batch) usage
 
