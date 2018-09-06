@@ -1,4 +1,6 @@
-This page provides instructions on using the Java client that is bundled in the repository to consume Batfish analysis. 
+__We recently open-sourced [Pybatfish](https://github.com/batfish/pybatfish), a more powerful and flexible Python-based Batfish client with better [documentation](https://pybatfish.readthedocs.io/en/latest) and [demos](https://github.com/batfish/pybatfish/tree/master/jupyter_notebooks) than the Java client. There will be diminishing support and maintenance for the Java client going forward.__
+
+This page provides instructions on using the Java client that is bundled in the repository to consume Batfish analysis.
 
 _Make sure that tools/batfish_functions.sh has been sourced in shell session before you try things below._
 
@@ -16,7 +18,7 @@ There are two modes for using Batfish interactively.
      
 Each will bring up an interactive console using which you can analyze configurations. Type 'help' to see the list of available commands. 
 
-The [Java demo](https://github.com/batfish/batfish/blob/master/demos/example/commands) contains an example analysis workflow over the [`example` network](https://github.com/batfish/batfish/tree/master/networks/example) included in the repository.
+We recommend you start with the [example network](https://github.com/batfish/batfish/tree/master/networks/example) included in the Batfish repository.
 
 ## Non-interactive (batch) usage
 
@@ -27,4 +29,4 @@ For non-interactive analysis, all commands that the client accepts on the consol
 * Running the client independently 
    - batfish_client -coordinatorhost \<service host> -cmdfile \<command file>
 
-The [Java demo](https://github.com/batfish/batfish/blob/master/demos/example/commands) is a valid command file that you can use as an example input.
+Some example command files (all named `commands`) can be found in the `tests` directory in Batfish.
