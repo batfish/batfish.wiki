@@ -1,4 +1,4 @@
-__We recently open-sourced [Pybatfish](https://github.com/batfish/pybatfish), a more powerful and flexible Python-based Batfish client with better [documentation](https://pybatfish.readthedocs.io/en/latest) and [demos](https://github.com/batfish/pybatfish/tree/master/jupyter_notebooks) than the Java client. There will be diminishing support and maintenance for the Java client going forward.__
+__We recently open-sourced [Pybatfish](https://github.com/batfish/pybatfish), a more powerful and flexible Python-based Batfish client with better [documentation](https://pybatfish.readthedocs.io/en/latest) and [demos](https://github.com/batfish/pybatfish/tree/master/jupyter_notebooks). The Java client will be deprecated in a future release.__
 
 This page provides instructions on using the Java client that is bundled in the repository to consume Batfish analysis.
 
