@@ -1,18 +1,11 @@
-Out of the box Batfish supports many vendors, devices, protocols, and other configuration, however it is possible that *your network* uses a feature or a variant that is not fully supported. When this happens, the `init-snapshot` command will report that some files contained unrecognized lines. For example:
+We recommend that you use Pybatfish, the python SDK, to interact with Batfish and analyze your network.
 
-```
-STATISTICS
-  Parsing results:
-    Parsed successfully: 27
-    Contained unrecognized line(s): 3
-```
+Documentation on how to get started with Pybatfish can be found here:
 
-To see more information about the parse status of the network, use the `get initinfo` command to see more detail.
+https://pybatfish.readthedocs.io/en/latest/quickstart.html
 
-```
-    RedFlag MISCELLANEOUS : Unrecognized Line: 11: ip acess-list typo-in-access-list:  (Batfish parser context: [cisco_configuration]) SUBSEQUENT LINES MAY NOT BE PROCESSED CORRECTLY
-```
+A Jupyter notebook with an example can be found here:
 
-The effect of an unrecognized line is usually local: Batfish's parser has a recovery strategy that aims to skip just the unrecognized line, resuming (correctly) where it left off. However, some parse failures cause large blocks of consecutive lines to be skipped until the parser re-synchronizes at the next top-level construct.
+https://github.com/batfish/pybatfish/blob/master/jupyter_notebooks/Getting%20started%20with%20Batfish.ipynb
 
-We welcome contributions improving parser support for the new command variants that your network uses! Please inquire on the  [`batfish-org` Slack](https://batfish-org.slack.com/) or file an issue here for more information.
+Please inquire on the  [`batfish-org` Slack](https://batfish-org.slack.com/) if you have any questions.
