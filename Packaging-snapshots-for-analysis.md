@@ -1,5 +1,6 @@
 Batfish service expects the configurations to be packaged in the following folder structure. The names in bold are keywords, i.e., your snapshots must use those names; other folders and files may be differently named. Your snapshot may not have all of these components (e.g., if you are not analyzing hosts/iptables configurations, you don't need the corresponding folders).
 
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/package_snapshot?pixel&useReferer)
 
 ***
 snapshot _[top-level folder]_
