@@ -83,3 +83,5 @@ Do the following before building Batfish
     Windows uses different line endings. To handle these differences gracefully, add the following lines to the [core] section of ~/.gitconfig (global settings) or .git/config (repository settings):
 
         autocrlf = false
+
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/build?pixel&useReferer)
