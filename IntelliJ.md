@@ -73,3 +73,5 @@ Key points to note about this configuration:
 * The `Single instance only` box at the top right is checked. This means that IntelliJ will only run a single copy of this application at once, and will kill a running process if a new one is started. We chose this because multiple copies of Batfish will typically conflict on reserved ports.
 
 * We added a `Before launch` step to `package` the `question` project. This is because Batfish currently can only load questions from the jar file, and we need Maven to compile the questions. By running `mvn package` on the Question project (`-pl question`) we ensure that the question jar is up to date (and so is everything it depends on `-am`) before running Batfish.
+
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/intellij?pixel&useReferer)
