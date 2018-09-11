@@ -1,3 +1,4 @@
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/dev_notes?pixel&useReferer)
 # Some notes for Batfish developers.
 
 ### Adding new information to the datamodel 
