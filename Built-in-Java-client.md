@@ -1,8 +1,8 @@
-__We recently open-sourced [Pybatfish](https://github.com/batfish/pybatfish), a more powerful and flexible Python-based Batfish client with better [documentation](https://pybatfish.readthedocs.io/en/latest) and [demos](https://github.com/batfish/pybatfish/tree/master/jupyter_notebooks). The Java client will be deprecated in a future release.__
+__We recommend using [Pybatfish](https://github.com/batfish/pybatfish), a powerful and flexible Python-based Batfish client with better [documentation](https://pybatfish.readthedocs.io/en/latest) and [demos](https://github.com/batfish/pybatfish/tree/master/jupyter_notebooks). The Java client will be deprecated in the future.__
 
 ![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/java_client?pixel&useReferer)
 
-This page provides instructions on using the Java client that is bundled in the repository to consume Batfish analysis.
+This page provides instructions for the Java client that is bundled in the repository to consume Batfish analysis.
 
 _Make sure that tools/batfish_functions.sh has been sourced in shell session before you try things below._
 
