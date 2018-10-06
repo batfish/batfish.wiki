@@ -3,7 +3,7 @@ These Wiki pages provide information for users and developers of Batfish.
 
 * Getting started
    - [Building and running Batfish service](https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
-   - [Builtin Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client)
+   - [Batfish clients](https://github.com/batfish/batfish/wiki/Batfish-clients)
 
 * For users
    - [Packaging snapshots for analysis](https://github.com/batfish/batfish/wiki/Packaging-snapshots-for-analysis)
