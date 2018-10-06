@@ -51,7 +51,7 @@ This page contains instructions on building and running the service.
 
 6. Explore using a client
 
-    Once the service is running, you can use either Pybatfish[https://github.com/batfish/pybatfish] (recommended) or the in-built [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) to analyze your network.
+    Once the service is running, you can use either [Pybatfish](https://github.com/batfish/pybatfish]) or the builtin [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) to analyze your network.
 
 ***
 
