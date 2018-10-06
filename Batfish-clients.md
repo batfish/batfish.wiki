@@ -1,4 +1,4 @@
-To analyze your network using a running Batfish service, you can use [Pybatfish]((https://github.com/batfish/pybatfish), a Python-based client, or the builtin Java client.
+To analyze your network using a running Batfish service, you can use [Pybatfish](https://github.com/batfish/pybatfish), a Python-based client, or the builtin Java client.
 
 ![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/java_client?pixel&useReferer)
 
