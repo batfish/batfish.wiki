@@ -51,7 +51,7 @@ This page contains instructions on building and running the service.
 
 6. Explore using a client
 
-    Once the service is running, you can use one of the [Batfish clients] (https://github.com/batfish/batfish/wiki/Batfish-clients) to analyze your network.
+    Once the service is running, you can use one of the [Batfish clients](https://github.com/batfish/batfish/wiki/Batfish-clients) to analyze your network.
 
 ***
 
