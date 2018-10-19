@@ -16,7 +16,6 @@ snapshot _[top-level folder]_
        - host1.iptables
        - host2.iptables
        - ....
-  - **topology.net** _[use this to provide an explicit topology to Batfish; if it is not provided, Batfish will infer based on interface IP addresses; see below for the expected format]_
 
 ***
 
