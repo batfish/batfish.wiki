@@ -36,7 +36,10 @@ Small but important note:  the getName() method in your subclass of Question mus
 
 ## Adding parsing for a new vendor
 
-An outline of the steps to add parsing support for a new configuration format is below. Assume that your new format is Netscreen.  The instructions below are high-level; look at existing examples for more guidance; Mrv is a particularly simple example, and Cisco is a particularly complex one. 
+Detailed notes on adding parsing support for a new configuration format are [here](https://docs.google.com/document/d/1ikGAh5LT4RGAycDLWe92l_EOS5-HclQ6I56VZMc3hws/edit#); 
+an outline of the steps is below. 
+
+Assume that your new format is Netscreen.  The instructions below are high-level; look at existing examples for more guidance; Mrv is a particularly simple example, and Cisco is a particularly complex one. 
 
 1. Write grammar files (*.g4) in src/main/antlr4/org/batfish/grammar/netscreen. You should create at least two files, NetscreenLexer.g4 and NetscreenParser.g4, which correspond to the lexer and the parser. For modularity, portions of parsing can be included in other files that are imported by the main file. 
 
