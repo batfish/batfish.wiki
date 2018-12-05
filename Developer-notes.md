@@ -26,14 +26,6 @@ Compile the code so that the java files that are auto-generated (by Antlr) are g
 
 6. Add proper Json annotations to ensure that the new information is serialized and deserialized properly. Look at what is being done for other fields.
 
-
-## Adding a new question
-
-See an existing question (e.g., UnusedStructuresQuestionPlugin) for the various classes that are needed, as well as the structure of each class and their relationships among one another.
-
-Small but important note:  the getName() method in your subclass of Question must return a String that is all lowercase.  Otherwise the Java client will not be able to find your question when it looks for it.  Currently the Java client (see Client.java in the batfish-client project) converts a question-name argument to the "get" command to all lowercase before looking up the question.
-
-
 ## Adding parsing for a new vendor
 
 Detailed notes on adding parsing support for a new configuration format are [here](https://docs.google.com/document/d/1ikGAh5LT4RGAycDLWe92l_EOS5-HclQ6I56VZMc3hws/edit#); 
@@ -57,3 +49,20 @@ Assume that your new format is Netscreen.  The instructions below are high-level
 
 That is it; you are done now. If you did everything right, given a file with Netscreen format, it should be parsed and converted to vendor-specific data model and then to the vendor-independent data model. (As with any complex task, we recommend that doing the bare minimum in each code file and get the pipeline working on a very simple file and then extend the bits.)
 
+## Question architecture
+
+The high-level architecture of questions is as follows.
+
+What is called via pybtafish (bfq.<foo>) is a JSON template. See example templates inside the subfolders of [questions in the Batfish repository] (https://github.com/batfish/batfish/tree/master/questions).
+
+The template are wrappers around Java-level questions. They contain information on the underlying Java question and on parameters and types. Clients embed parameter values supplied by the user when they send the template to the service. The service creates a Java-level question with the relevant parameters and invokes it to get the answer. 
+
+### Adding a new Java question
+
+See an existing question (e.g., UnusedStructuresQuestionPlugin) for the various classes that are needed, as well as the structure of each class and their relationships among one another.
+
+Small but important note:  the getName() method in your subclass of Question must return a String that is all lowercase.  Otherwise the Java client will not be able to find your question when it looks for it.  Currently the Java client (see Client.java in the batfish-client project) converts a question-name argument to the "get" command to all lowercase before looking up the question.
+
+### Adding a new template
+
+Follow examples in the existing templates.
