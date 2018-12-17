@@ -13,6 +13,7 @@ This page contains instructions on building and running the service.
   - wget (Linux only)
   - unzip (Linux only)
   - git
+  - binutils (strip for install_z3.sh)
 
 ### Installation steps
 
