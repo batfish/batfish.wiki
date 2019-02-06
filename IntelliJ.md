@@ -12,7 +12,7 @@ Install the following plugins by opening `Preferences` > `Plugins` > `Browse Rep
 Batfish uses the `google-java-format` plugin to format the code, so that all users end up with code the same style (in IntelliJ as well as other editors such as Eclipse).
 
 ### Checkstyle-IDEA
-Batfish uses `checkstyle` to validate that code is formatted correctly that that variable names, method names, etc. match the expected schemas.
+Batfish uses `checkstyle` to validate that code is formatted correctly and that variable names, method names, etc. match the expected schemas.
 
 ## 2. Raise the default IDE file size limits
 
