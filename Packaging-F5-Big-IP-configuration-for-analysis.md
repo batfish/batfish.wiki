@@ -25,4 +25,6 @@ On any unix machine, simply do this:
 
 `cat site1-f5-a-routing.conf >> site1-f5-a-concat.cfg`
 
-The routing configuration MUST be the last thing copied into the file, otherwise Batfish will not be able to correctly parse the file.
+NOTE: The routing configuration MUST be the last thing copied into the file, otherwise Batfish will not be able to correctly parse the file.
+
+Add `site1-f5-a-concat.cfg` to the configs folder with the rest of the devices.
