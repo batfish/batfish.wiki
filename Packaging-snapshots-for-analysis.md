@@ -23,6 +23,10 @@ See the [example snapshot](https://github.com/batfish/batfish/tree/master/networ
 
 When you supply the snapshot as a zipped file, the top-level folder (called "snapshot" above) should be part of the zip archive. 
 
+### Format for F5 Big-Ip configuration files
+
+F5 Big-Ip configuration spans multiple individual files. Follow the instructions [here](https://github.com/batfish/batfish/wiki/Packaging-F5-Big-IP-configuration-for-analysis) to properly package them for analysis
+
 ### Format for host json files
 
 The host json files contain basic information about the hosts attached to the network, including their names, a pointer to their iptables configuration file, and their interfaces. An example file is:
