@@ -16,6 +16,7 @@ snapshot _[top-level folder]_
        - host1.iptables
        - host2.iptables
        - ....
+  - **batfish/isp_config.json** _[configuration file used to model Internet Service Providers (ISPs)]_ 
 
 ***
 
