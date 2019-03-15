@@ -16,7 +16,7 @@ snapshot _[top-level folder]_
        - host1.iptables
        - host2.iptables
        - ....
-  - **batfish**
+  - **batfish** [folder for miscellaneous configurations (not network device configurations) used by Batfish]
        - **isp_config.json** _[configuration file used to model Internet Service Providers (ISPs), see below for expected format]_ 
 
 ***
