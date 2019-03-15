@@ -62,7 +62,7 @@ Batfish can take the topology file in JSON format:
 
 ### Format for ISP configuration json files
 
-Batfish can model routers representing ISPs (and Internet) for a given network. The modeling is based on a json configuration file (`isp_config.json`), which tells Batfish about the interfaces on border routers which peer with the ISPs. The An example file is:
+Batfish can model routers representing ISPs (and Internet) for a given network. The modeling is based on a json configuration file (`isp_config.json`), which tells Batfish about the interfaces on border routers which peer with the ISPs. An example file is:
 
 <pre>
 {
@@ -87,3 +87,5 @@ Batfish can model routers representing ISPs (and Internet) for a given network. 
 }
 </pre>
 Here `borderInterfaces` contains the list of interfaces on border routers which are meant to peer with the ISPs. `onlyRemoteAsns` (list of ASNs) and `onlyRemoteIps` (list of IPs) provide a way to apply filter by restricting the created ISPs which only have specific ASNs or IPs. 
+_Batfish will not try to model any ISP routers in the absence of this configuration file._
+An example network with ISP modeling configuration is (here) [https://github.com/batfish/batfish/tree/master/networks/example/live-with-isp].
