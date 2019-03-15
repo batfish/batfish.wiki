@@ -59,3 +59,31 @@ However, you may override this behavior by supplying a layer-1 topology file. In
 Batfish can take the topology file in JSON format:
 
    The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/batfish/batfish/tree/master/networks/example/example_layer1_topology.json) for an example. Your file name should be `layer1_topology.json` for it to be considered by Batfish.
+
+### Format for ISP configuration json files
+
+Batfish can model routers representing ISPs (and Internet) for a given network. The modeling is based on a json configuration file (`isp_config.json`), which tells Batfish about the interfaces on border routers which peer with the ISPs. The An example file is:
+
+<pre>
+{
+	"borderInterfaces": [
+		{
+			"borderInterface": {
+				"hostname": "as2border1",
+				"interface": "GigabitEthernet3/0"
+			}
+		},
+		{
+			"borderInterface": {
+				"hostname": "as2border2",
+				"interface": "GigabitEthernet3/0"
+			}
+		}
+	],
+	"filter": {
+			"onlyRemoteAsns": [],
+			"onlyRemoteIps": []
+	}
+}
+</pre>
+Here `borderInterfaces` contains the list of interfaces on border routers which are meant to peer with the ISPs. `onlyRemoteAsns` (list of ASNs) and `onlyRemoteIps` (list of IPs) provide a way to apply filter by restricting the created ISPs which only have specific ASNs or IPs. 
