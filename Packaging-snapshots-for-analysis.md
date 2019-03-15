@@ -86,7 +86,7 @@ Batfish can model routers representing ISPs (and Internet) for a given network. 
 	}
 }
 </pre>
-Here `borderInterfaces` contains the list of interfaces on border routers which are meant to peer with the ISPs. `onlyRemoteAsns` (list of ASNs) and `onlyRemoteIps` (list of IPs) provide a way to apply filter by restricting to ISPs having specific ASNs or IPs. 
+Here `borderInterfaces` contains the list of interfaces on border routers which are meant to peer with the ISPs. `onlyRemoteAsns` (list of ASNs) and `onlyRemoteIps` (list of IPs) provide a way to apply additional filter by restricting to ISPs having specific ASNs or IPs. 
 
 _Batfish will not try to model any ISP routers in the absence of this configuration file._
 
