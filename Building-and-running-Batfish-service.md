@@ -1,5 +1,5 @@
 
-Batfish runs as a service that can be accessed via RESTful APIs. A [Java client](https://github.com/batfish/batfish/wiki/Built-in-Java-client) is bundled in the repository, and [other clients](https://github.com/batfish/batfish/wiki/Other-clients) are also available.
+Batfish runs as a service that can be accessed via RESTful APIs. A [Python client](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) comes bundled with the [suggested allinone Docker container](https://github.com/batfish/batfish#how-do-i-get-started) or can be [setup separately](https://github.com/batfish/pybatfish#how-do-i-get-started).
 
 This page contains instructions on building and running the service.
 
