@@ -68,6 +68,8 @@ Do the following before doing anything
     - brew tap caskroom/cask
     - brew cask install caskroom/versions/java8
 
+java8 is no longer on brew. I used `brew cask install adoptopenjdk8` instead and it seems to work.
+
 4. If you don't already have it, install Maven.
     - brew install maven
 
