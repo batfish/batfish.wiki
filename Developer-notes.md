@@ -1,7 +1,12 @@
-# Some notes for Batfish developers.
+# Notes for Batfish developers.
 ![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/dev_notes?pixel&useReferer)
 
-### Adding new information to the datamodel 
+- [Adding new information to the datamodel for an existing vendor](#adding-new-information-to-the-datamodel-for-an-existing-vendor)
+- [Adding parsing for a new vendor](#adding-parsing-for-a-new-vendor)
+- [Question architecture](#question-architecture)
+- [Tips for grammar developers](#tips-for-grammar-developers)
+
+## Adding new information to the datamodel for an existing vendor
 
 Batfish focuses on parsing information that it needs for its analysis. Its vendor-independent datamodel thus may not have all the information that the configuration files contain.  This section explains how to add new information to the datamodel using interface MTU for Cisco files as an example.
 
@@ -67,7 +72,7 @@ Small but important note:  the getName() method in your subclass of Question mus
 
 Follow examples in the existing templates.
 
-### Tips for grammar developers
+## Tips for grammar developers
 
  - Never install the IntelliJ antlr4 plugin. It will dump intermediate/incorrect tokens files in your workspace that will break everything. (`git status` should tell you if those are there).
  - If you change g4 files, run `mvn -f projects/pom.xml -pl batfish generate-sources` on the command line to update them. If there are errors (e.g., typos in token or rule names) you may see errors.
