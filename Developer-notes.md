@@ -66,3 +66,9 @@ Small but important note:  the getName() method in your subclass of Question mus
 ### Adding a new template
 
 Follow examples in the existing templates.
+
+### Tips for grammar developers
+
+ - Never install the IntelliJ antlr4 plugin. It will dump intermediate/incorrect tokens files in your workspace that will break everything. (`git status` should tell you if those are there).
+ - If you change g4 files, run `mvn -f projects/pom.xml -pl batfish generate-sources` on the command line to update them. If there are errors (e.g., typos in token or rule names) you may see errors.
+ - If you see error messages that say things like "EOF" is not recognized, you likely have stale intermediate grammar files. This can be resolved by cleaning and rebuilding, via `batfish_rebuild_all` or `mvn -f projects clean install`. 
