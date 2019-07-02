@@ -37,6 +37,8 @@ Cumulus devices can be configured by editing individual files, such as `/etc/int
 
 Batfish ONLY supports processing of the NCLU configuration output. To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
 
+If you are using the `BGP Unnumbered` feature on Cumulus devices, you will need to supply a [Layer1 topology file](#format-for-the-topology-file-experimental).
+
 ### Format for host json files
 
 The host json files contain basic information about the hosts attached to the network, including their names, a pointer to their iptables configuration file, and their interfaces. An example file is:
