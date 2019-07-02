@@ -1,6 +1,4 @@
-Batfish service expects the configurations to be packaged in the following folder structure. The names in bold are keywords, i.e., you must use those names; other folders and files names may be different. Your snapshot need not have all of these components, e.g., if you are not analyzing hosts/iptables configurations, the corresponding folders are not needed.
-
-Examples of packaged snapshot are [here](https://github.com/batfish/batfish/tree/master/networks).
+Batfish expects configuration files to be organized according to a folder structure outlined below. The names in bold are keywords and must be used in your network. Your snapshot need not have all of these components, e.g., if you are not analyzing hosts or iptables configurations, the corresponding folders are not needed.
 
 ![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/package_snapshot?pixel&useReferer)
 
@@ -20,22 +18,21 @@ snapshot _[top-level folder]_
        - ....
   - **batfish** [folder for miscellaneous configurations (not network device configurations) used by Batfish]
        - **isp_config.json** _[configuration file used to model Internet Service Providers (ISPs), see below for expected format]_ 
-
 ***
 
-See the [example snapshot](https://github.com/batfish/batfish/tree/master/networks/example) in the repository as an example. For convenience, this folder contains some extra files that are not used by Batfish.
+See the [example snapshot](https://github.com/batfish/batfish/tree/master/networks) in the repository as an example. For convenience, this folder contains some extra files that are not used by Batfish.
 
 When you supply the snapshot as a zipped file, the top-level folder (called "snapshot" above) should be part of the zip archive. 
 
-### Format for F5 Big-Ip configuration files
+### Format for F5 BIG-IP configuration files
 
-F5 Big-Ip configuration spans multiple individual files. Follow the instructions [here](https://github.com/batfish/batfish/wiki/Packaging-F5-Big-IP-configuration-for-analysis) to properly package them for analysis
+F5 BIG-IP configuration spans multiple individual files. Follow the instructions [here](https://github.com/batfish/batfish/wiki/Packaging-F5-Big-IP-configuration-for-analysis) to properly package them for analysis.
 
 ### Format for Cumulus configuration files
 
 Cumulus devices can be configured by editing individual files, such as `/etc/interfaces`, `/etc/frr.conf` or invoking the [Network Command-Line Utility (NCLU)](https://docs.cumulusnetworks.com/display/DOCS/Network+Command+Line+Utility+-+NCLU)
 
-Batfish ONLY supports processing of the NCLU configuration output. To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
+Currently, Batfish ONLY supports processing of the NCLU configuration output. To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
 
 If you are using the `BGP Unnumbered` feature on Cumulus devices, you will need to supply a [Layer1 topology file](#format-for-the-topology-file).
 
