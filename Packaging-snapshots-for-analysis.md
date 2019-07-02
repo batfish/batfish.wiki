@@ -1,7 +1,5 @@
 Batfish expects configuration files to be organized according to a folder structure outlined below. The names in bold are keywords and must be used in your network. Your snapshot need not have all of these components, e.g., if you are not analyzing hosts or iptables configurations, the corresponding folders are not needed.
 
-![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/package_snapshot?pixel&useReferer)
-
 ***
 snapshot _[top-level folder]_
   - **configs** _[folder with configurations for network devices]_
@@ -98,3 +96,5 @@ Here `borderInterfaces` contains the list of interfaces on border routers which 
 _Batfish will not try to model any ISP routers in the absence of this configuration file._
 
 An example network with ISP modeling configuration is [here](https://github.com/batfish/batfish/tree/master/networks/example/live-with-isp).
+
+![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/package_snapshot?pixel&useReferer)
