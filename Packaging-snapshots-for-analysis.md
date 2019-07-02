@@ -31,6 +31,12 @@ When you supply the snapshot as a zipped file, the top-level folder (called "sna
 
 F5 Big-Ip configuration spans multiple individual files. Follow the instructions [here](https://github.com/batfish/batfish/wiki/Packaging-F5-Big-IP-configuration-for-analysis) to properly package them for analysis
 
+### Format for Cumulus configuration files
+
+Cumulus devices can be configured by editing individual files, such as `/etc/interfaces`, `/etc/frr.conf` or invoking the [Network Command-Line Utility (NCLU)](https://docs.cumulusnetworks.com/display/DOCS/Network+Command+Line+Utility+-+NCLU)
+
+Batfish ONLY supports processing of the NCLU configuration output. To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
+
 ### Format for host json files
 
 The host json files contain basic information about the hosts attached to the network, including their names, a pointer to their iptables configuration file, and their interfaces. An example file is:
