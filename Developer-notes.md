@@ -15,7 +15,7 @@ Compile the code so that the java files that are auto-generated (by Antlr) are g
 
 2. Extend the vendor-specific representation in package org.batfish.representation.cisco to include new information. The relevant file for our MTU example is Interface.java.
 
-3. Assuming the grammar rule for parsing the MTU is mtu_if_stanza, create the following function in CiscoControlPlaneExtractor.java. 
+3. Assuming the grammar rule for parsing the MTU is mtu_if_stanza, create the following function in CiscoControlPlaneExtractor.java.
 
    @Override
    public void exitMtu_if_stanza(Mtu_if_stanzaContext ctx) {
@@ -32,24 +32,24 @@ Compile the code so that the java files that are auto-generated (by Antlr) are g
 
 ## Adding parsing for a new vendor
 
-Detailed notes on adding parsing support for a new configuration format are [here](https://docs.google.com/document/d/1ikGAh5LT4RGAycDLWe92l_EOS5-HclQ6I56VZMc3hws/edit#); 
-an outline of the steps is below. 
+Detailed notes on adding parsing support for a new configuration format are [here](https://docs.google.com/document/d/1ikGAh5LT4RGAycDLWe92l_EOS5-HclQ6I56VZMc3hws/edit#);
+an outline of the steps is below.
 
-Assume that your new format is Netscreen.  The instructions below are high-level; look at existing examples for more guidance; Mrv is a particularly simple example, and Cisco is a particularly complex one. 
+Assume that your new format is Netscreen.  The instructions below are high-level; look at existing examples for more guidance; Mrv is a particularly simple example, and Cisco is a particularly complex one.
 
-1. Write grammar files (*.g4) in src/main/antlr4/org/batfish/grammar/netscreen. You should create at least two files, NetscreenLexer.g4 and NetscreenParser.g4, which correspond to the lexer and the parser. For modularity, portions of parsing can be included in other files that are imported by the main file. 
+1. Write grammar files (*.g4) in src/main/antlr4/org/batfish/grammar/netscreen. You should create at least two files, NetscreenLexer.g4 and NetscreenParser.g4, which correspond to the lexer and the parser. For modularity, portions of parsing can be included in other files that are imported by the main file.
 
 2. In src/main/java/org/batfish/representation/netscreen, create a class called NetscreenConfiguration that extends VendorConfiguration. This class, which can be sparse in the beginning, should eventually capture the vendor-specific data model and have a method called toVendorIndependentConfiguration() to convert it to vendor-independent data model.
 
-3. Compile (e.g., using batfish_build_all), which will generate the necessary Java files needed for steps below. 
+3. Compile (e.g., using batfish_build_all), which will generate the necessary Java files needed for steps below.
 
-4. Create NetscreenCombinedParser and NetscreenControlPlaneExtractor classes in src/main/java/org/batfish/grammar/netscreen. The former is mostly boiler plate. The latter is where you are pulling out the information recovered by the parser and storing in the (vendor-specific data model of) a NetscreenConfiguration object. 
+4. Create NetscreenCombinedParser and NetscreenControlPlaneExtractor classes in src/main/java/org/batfish/grammar/netscreen. The former is mostly boiler plate. The latter is where you are pulling out the information recovered by the parser and storing in the (vendor-specific data model of) a NetscreenConfiguration object.
 
 5. Add NETSCREEN to the enum of configuration formats in ConfigurationFormat.java
 
-6. In VendorConfigurationFormatDetector.java, add a function checkNetscreen() that is able to judge if a given file is Netscreen based on its content and call this function from identifyConfigurationFormat(). 
+6. In VendorConfigurationFormatDetector.java, add a function checkNetscreen() that is able to judge if a given file is Netscreen based on its content and call this function from identifyConfigurationFormat().
 
-7. Add a case for your format to the switch statement in the call() function of ParseVendorConfigurationJob.java. 
+7. Add a case for your format to the switch statement in the call() function of ParseVendorConfigurationJob.java.
 
 That is it; you are done now. If you did everything right, given a file with Netscreen format, it should be parsed and converted to vendor-specific data model and then to the vendor-independent data model. (As with any complex task, we recommend that doing the bare minimum in each code file and get the pipeline working on a very simple file and then extend the bits.)
 
@@ -59,13 +59,13 @@ The high-level architecture of questions is as follows.
 
 What is called via pybtafish (bfq.<foo>) is a JSON template. See example templates inside the subfolders of [questions in the Batfish repository] (https://github.com/batfish/batfish/tree/master/questions).
 
-The template are wrappers around Java-level questions. They contain information on the underlying Java question and on parameters and types. Clients embed parameter values supplied by the user when they send the template to the service. The service creates a Java-level question with the relevant parameters and invokes it to get the answer. 
+The template are wrappers around Java-level questions. They contain information on the underlying Java question and on parameters and types. Clients embed parameter values supplied by the user when they send the template to the service. The service creates a Java-level question with the relevant parameters and invokes it to get the answer.
 
 ### Adding a new Java question
 
-See an existing question (e.g., UnusedStructuresQuestionPlugin) for the various classes that are needed, as well as the structure of each class and their relationships among one another.
+See an existing question (e.g., `CompareFiltersQuestionPlugin`) for the various classes that are needed, as well as the structure of each class and their relationships among one another.
 
-Small but important note:  the getName() method in your subclass of Question must return a String that is all lowercase.  Otherwise the Java client will not be able to find your question when it looks for it.  Currently the Java client (see Client.java in the batfish-client project) converts a question-name argument to the "get" command to all lowercase before looking up the question.
+Small but important note:  the getName() method in your subclass of Question must return a String that is all lowercase. Otherwise clients will not be able to find your question when looking for it on the classpath.
 
 ### Adding a new template
 
@@ -75,4 +75,4 @@ Follow examples in the existing templates.
 
  - Never install the IntelliJ antlr4 plugin. It will dump intermediate/incorrect tokens files in your workspace that will break everything. (`git status` should tell you if those are there).
  - If you change g4 files, run `mvn -f projects/pom.xml -pl batfish generate-sources` on the command line to update them. If there are errors (e.g., typos in token or rule names) you may see errors.
- - If you see error messages that say things like "EOF" is not recognized, you likely have stale intermediate grammar files. This can be resolved by cleaning and rebuilding, via `batfish_rebuild_all` or `mvn -f projects clean install`. 
+ - If you see error messages that say things like "EOF" is not recognized, you likely have stale intermediate grammar files. This can be resolved by cleaning and rebuilding, via `batfish_rebuild_all` or `mvn -f projects clean install`.
