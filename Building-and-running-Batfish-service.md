@@ -1,4 +1,3 @@
-
 Batfish runs as a service that can be accessed via RESTful APIs. A [Python client](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) comes bundled with the [suggested allinone Docker container](https://github.com/batfish/batfish#how-do-i-get-started) or can be [setup separately](https://github.com/batfish/pybatfish#how-do-i-get-started).
 
 This page contains instructions on building and running the service.
@@ -44,15 +43,13 @@ This page contains instructions on building and running the service.
 5. Run the batfish service
     - `allinone -runclient false`
 
-    Running with `-runmode interactive` will run the service and bring up the Java client. Running with `-help` will display other options.
-
     The service can be directed to provide a library of questions to the clients by passing in the argument `-coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to the `questions` directory within the batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
 
-6. Explore using a client
+6. Explore using Pybatfish
 
-    Once the service is running, you can use one of the [Batfish clients](https://github.com/batfish/batfish/wiki/Batfish-clients) to analyze your network.
+    Once the service is running, you can use [Pybatfish](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) to analyze your network.
 
 ***
 
