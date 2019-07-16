@@ -1,6 +1,6 @@
-Batfish runs as a service that can be accessed via RESTful APIs. A [Python client](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) comes bundled with the [suggested allinone Docker container](https://github.com/batfish/batfish#how-do-i-get-started) or can be [setup separately](https://github.com/batfish/pybatfish#how-do-i-get-started).
+**This is a guide for Batfish developers to install, build, and run the Batfish service.** If you are interested in trying out Batfish on your network, check out our [instructions for getting started](https://github.com/batfish/batfish/#how-do-i-get-started) instead.
 
-This page contains instructions on building and running the service.
+Batfish runs as a service that can be accessed via RESTful APIs. A [Python client](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) comes bundled with the [suggested allinone Docker container](https://github.com/batfish/batfish#how-do-i-get-started) or can be [set up separately](https://github.com/batfish/pybatfish#how-do-i-get-started).
 
 **Cygwin:** Read [Cygwin notes](#cygwin-notes) first
 
