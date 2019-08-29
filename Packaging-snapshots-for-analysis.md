@@ -36,7 +36,7 @@ Batfish supports processing of either NCLU configuration output, or the cumulus 
 To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
 
 #### Cumulus configuration files
-Batfish processes the cumulus configuration files `/etc/network/interfaces`, /etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` concatenated into a single file per device. The format is as follows:
+Batfish processes the cumulus configuration files `/etc/network/interfaces`, `/etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` concatenated into a single file per device. The format is as follows:
 
 1. hostname (single line)
 2. Contents of `/etc/network/interfaces` file
