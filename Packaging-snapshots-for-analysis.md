@@ -28,10 +28,44 @@ F5 BIG-IP configuration spans multiple individual files. Follow the instructions
 
 ### Format for Cumulus configuration files
 
-Cumulus devices can be configured by editing individual files, such as `/etc/interfaces`, `/etc/frr.conf` or invoking the [Network Command-Line Utility (NCLU)](https://docs.cumulusnetworks.com/display/DOCS/Network+Command+Line+Utility+-+NCLU)
+Cumulus devices can be configured by editing individual files, such as `/etc/network/interfaces`, `/etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` or invoking the [Network Command-Line Utility (NCLU)](https://docs.cumulusnetworks.com/display/DOCS/Network+Command+Line+Utility+-+NCLU)
 
-Currently, Batfish ONLY supports processing of the NCLU configuration output. To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
+Batfish supports processing of either NCLU configuration output, or the cumulus configuration files themselves (concatenated into one file per device). We recommend using the configuration files, because Batfish can extract more data from them than from the NCLU output.
 
+#### NCLU output
+To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
+
+#### Cumulus configuration files
+Batfish processes the cumulus configuration files `/etc/network/interfaces`, /etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` concatenated into a single file per device. The format is as follows:
+
+1. hostname (single line)
+2. Contents of `/etc/network/interfaces` file
+3. Contents of `/etc/cumulus/ports.conf` file
+4. Contents of `/etc/frr/frr.conf` file
+
+Batfish detects the boundary between each the concatenated files by looking for comments or declarations that typically occur at the start of each file. To ensure they are present for Batfish to find, we recommend adding them in case they are missing. Here's an example bash snippet:
+```
+hostname=$(cat /etc/hostname)
+(
+  # hostname
+  echo $hostname
+
+  # Signal start of /etc/network/interfaces
+  echo "# This file describes the network interfaces"
+  cat /etc/network/interfaces
+
+  # Signal start of /etc/cumulus/ports.conf
+  echo "# ports.conf --"
+  cat /etc/cumulus/ports.conf
+
+  # Signal start of /etc/frr/frr.conf
+  echo "frr version" 
+  cat /etc/frr/frr.conf
+) > $hostname.cfg
+```
+
+
+#### BGP Unnumbered
 If you are using the `BGP Unnumbered` feature on Cumulus devices, you will need to supply a [Layer1 topology file](#format-for-the-topology-file).
 
 ### Format for host JSON files
