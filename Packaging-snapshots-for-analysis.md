@@ -22,20 +22,20 @@ See the [example snapshot](https://github.com/batfish/batfish/tree/master/networ
 
 When you supply the snapshot as a zipped file, the top-level folder (called "snapshot" above) should be part of the zip archive. 
 
-### Format for F5 BIG-IP configuration files
+# F5 BIG-IP
 
 F5 BIG-IP configuration spans multiple individual files. Follow the instructions [here](https://github.com/batfish/batfish/wiki/Packaging-F5-Big-IP-configuration-for-analysis) to properly package them for analysis.
 
-### Format for Cumulus configuration files
+# Cumulus
 
 Cumulus devices can be configured by editing individual files, such as `/etc/network/interfaces`, `/etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` or invoking the [Network Command-Line Utility (NCLU)](https://docs.cumulusnetworks.com/display/DOCS/Network+Command+Line+Utility+-+NCLU)
 
-Batfish supports processing of either NCLU configuration output, or the cumulus configuration files themselves (concatenated into one file per device). We recommend using the configuration files, because Batfish can extract more data from them than from the NCLU output.
+Batfish supports processing of either NCLU configuration output, or the Cumulus configuration files themselves (concatenated into one file per device). We recommend using the configuration files, because Batfish can extract more data from them than from the NCLU output.
 
-#### NCLU output
-To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
+### Note: BGP Unnumbered
+If you are using the `BGP Unnumbered` feature on Cumulus devices, you will need to supply a [Layer1 topology file](#format-for-the-topology-file).
 
-#### Cumulus configuration files
+## Cumulus configuration files (preferred)
 Batfish processes the cumulus configuration files `/etc/network/interfaces`, `/etc/cumulus/ports.conf`, and `/etc/frr/frr.conf` concatenated into a single file per device. The format is as follows:
 
 1. hostname (single line)
@@ -64,11 +64,24 @@ hostname=$(cat /etc/hostname)
 ) > $hostname.cfg
 ```
 
+## Cumulus: NCLU output (not preferred)
+To retrieve the Cumulus configuration in the NCLU format, issue `net show config commands` and save the output to a file.
 
-#### BGP Unnumbered
-If you are using the `BGP Unnumbered` feature on Cumulus devices, you will need to supply a [Layer1 topology file](#format-for-the-topology-file).
+# Palo Alto Networks
+Batfish supports Palo Alto Networks devices with or without Panorama. For each device, concatenate the following show commands into one file.
 
-### Format for host JSON files
+```
+set cli pager off
+show config running 
+show running security-policy
+show config pushed
+show config pushed-shared-policy
+show config pushed-shared-policy vsys <value> // run for each vsys
+show config pushed-template
+show config merged
+```
+
+# Batfish Host JSON files
 
 The host JSON files contain basic information about the hosts attached to the network, including their names, a pointer to their iptables configuration file, and their interfaces. An example file is:
 
