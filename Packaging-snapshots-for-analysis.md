@@ -88,7 +88,6 @@ set cli config-output-format set
 set cli pager off
 show config running 
 show running security-policy
-show config pushed
 show config pushed-shared-policy
 show config pushed-shared-policy vsys <value> // run for each vsys
 show config pushed-template
