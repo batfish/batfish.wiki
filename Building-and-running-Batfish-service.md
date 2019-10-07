@@ -62,10 +62,8 @@ Do the following before doing anything
 2. Install Homebrew and GNU utilities. Follow [these steps](https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'.
 
 3. If you don't already have the Java 8 JDK installed, first install homebrew cask and then Java 8.
-    - brew tap caskroom/cask
-    - brew cask install caskroom/versions/java8
-
-java8 is no longer on brew. I used `brew cask install adoptopenjdk8` instead and it seems to work.
+    - brew tap homebrew/homebrew-cask
+    - brew cask install homebrew/cask-versions/adoptopenjdk8
 
 4. If you don't already have it, install Maven.
     - brew install maven
