@@ -88,13 +88,12 @@ Batfish supports Palo Alto Networks devices with or without Panorama. For each d
 ```
 set cli config-output-format set
 set cli pager off
-show config running 
-show running security-policy
 show config pushed-shared-policy
 show config pushed-shared-policy vsys <value> // run for each vsys
-show config pushed-template
 show config merged
 ```
+
+The first two commands may not be available on all PAN-OS versions; just make sure that the output is NOT in XML format (first command) and that definitions are not truncated (second command).
 
 ## Host files
 
