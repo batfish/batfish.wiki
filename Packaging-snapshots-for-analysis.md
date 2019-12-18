@@ -106,7 +106,8 @@ The host JSON files contain basic information about the hosts attached to the ne
   "hostInterfaces" : {  
     "eth0" : {  
       "name": "eth0",  
-      "prefix" : "2.128.0.101/24"  
+      "prefix" : "2.128.0.101/24",
+      "gateway": "2.128.0.1"
     }  
   }  
 }
