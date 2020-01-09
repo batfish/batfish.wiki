@@ -138,7 +138,36 @@ However, you may override this behavior by supplying a layer-1 topology file. In
 
 Batfish can take the topology file in JSON format:
 
-   The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. See [this file](https://github.com/batfish/batfish/tree/master/networks/example/example_layer1_topology.json) for an example. Your file name should be `layer1_topology.json` for it to be considered by Batfish.
+   The expected JSON file has a list of edge records, where each edge record has node and interface names of the two ends. An example file is:
+
+```json
+{
+  "edges": [
+    {
+      "node1": {
+        "hostname": "as1border1",
+        "interfaceName": "GigabitEthernet0/0"
+      },
+      "node2": {
+        "hostname": "as1core1",
+        "interfaceName": "GigabitEthernet1/0"
+      }
+    },
+    {
+      "node1": {
+        "hostname": "as1border1",
+        "interfaceName": "GigabitEthernet1/0"
+      },
+      "node2": {
+        "hostname": "as2border1",
+        "interfaceName": "GigabitEthernet0/0"
+      }
+    }
+  ]
+}
+```
+
+Your file name should be called `layer1_topology.json` for it to be considered by Batfish.
 
 ## ISP configuration file
 
