@@ -1,3 +1,5 @@
+## ⚠️ *This page is outdated. Please [see new version](https://pybatfish.readthedocs.io/en/latest/notebooks/interacting.html#Uploading-configurations)* ⚠️ 
+
 [Overall structure](#overall-structure)
 
 [Vendor- and file-specific instructions](#vendor--and-file-specific-instructions)
