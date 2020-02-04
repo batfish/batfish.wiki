@@ -8,6 +8,7 @@ These Wiki pages provide information for users and developers of Batfish.
    - [First run of a network](https://pybatfish.readthedocs.io/en/latest/notebooks/linked/getting-started-with-batfish.html)
 
 * For developers
+   - [Building Batfish](https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
    - [IDE setup tips for Batfish](https://github.com/batfish/batfish/wiki/IDE-Setup-tips-for-Batfish)
    - [IntelliJ IDE notes](https://github.com/batfish/batfish/wiki/IntelliJ)
    - [Developer notes](https://github.com/batfish/batfish/wiki/Developer-notes)
