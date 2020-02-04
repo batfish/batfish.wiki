@@ -1,3 +1,4 @@
+## :warning: This page is outdated. See [new version here](https://pybatfish.readthedocs.io/en/latest/formats.html#f5-big-ip) :warning: 
 Batfish service expects all of the configuration for a device to be in a single file. 
 
 F5 Big-Ip systems typically have 3 configuration files:
