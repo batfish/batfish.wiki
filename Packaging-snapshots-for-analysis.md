@@ -1,4 +1,4 @@
-## ⚠️ *This page is outdated. Please [see new version](https://pybatfish.readthedocs.io/en/latest/notebooks/interacting.html#Uploading-configurations)* ⚠️ 
+## :warning: This page is outdated. Please [see new version](https://pybatfish.readthedocs.io/en/latest/notebooks/interacting.html#Uploading-configurations) :warning:
 
 [Overall structure](#overall-structure)
 
