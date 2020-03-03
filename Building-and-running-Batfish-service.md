@@ -61,7 +61,7 @@ Do the following before doing anything
 
 1. Install [XCode from Apple Store](https://itunes.apple.com/us/app/xcode/id497799835)
 
-2. Install Homebrew and GNU utilities. Follow [these steps](https://www.topbug.net/blog/2013/04/14/install-and-use-gnu-command-line-tools-in-mac-os-x/). After all the commands that don't begin with 'brew install', you can run the script provided at the bottom of the linked page under 'Update 2'.
+2. Install Homebrew. Follow [these steps](https://brew.sh/).
 
 3. Open a fresh terminal to ensure the utilities are correctly picked up.
 
