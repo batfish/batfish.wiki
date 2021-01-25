@@ -32,24 +32,17 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
     - unpack
     - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
 
-3. Give your shell access to batfish functions
-    - `source tools/batfish_functions.sh`
+3. Compile batfish
+    - `mvn -f projects/pom.xml package`
 
-    Include this command in your .bashrc or equivalent or run it manually each time.
+    For other things you can do with Maven, including `clean`, `install`, `generate-sources`, `verify`, etc., look at the Maven documentation.
 
-4. Compile batfish
-    - `batfish_build_all`
-
-    If you need to delete all generated output and rebuild, use `batfish_rebuild_all`.
-
-5. Run the batfish service
-    - `allinone -runclient false`
-
-    The service can be directed to provide a library of questions to the clients by passing in the argument `-coordinatorargs "-templatedirs <questions_dir>"`, `questions_dir` can be set to the `questions` directory within the batfish repository.
+4. Run the batfish service
+    - `java -jar projects/allinone/target/allinone-bundle-*.jar -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
 
-6. Explore using Pybatfish
+5. Explore using Pybatfish
 
     Once the service is running, you can use [Pybatfish](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) to analyze your network.
 
