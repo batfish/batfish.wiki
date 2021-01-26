@@ -22,9 +22,9 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
     - `git clone https://github.com/batfish/batfish.git`
     - `cd batfish`
 
-2. Installing z3
+2. [Optional: if you intend to develop with Minesweeper only!] Installing z3
 
-    ##### macOS, ubuntu (16.04, 14.04)
+    ##### macOS, ubuntu (18.04, 16.04, 14.04)
     - `sudo tools/install_z3.sh`
 
     ##### Windows (64-bit only)
