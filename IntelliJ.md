@@ -2,6 +2,10 @@
 
 There are a few steps to make sure that IntelliJ can build Batfish correctly.
 
+## Pre-requisites
+
+* Cloned and compiled Batfish per [these instructions](Building-and-running-Batfish-service)
+
 ## 1. Install IntelliJ plugins
 
 Install the following plugins by opening `Preferences` > `Plugins` > `Browse Repositories` and then searching for the relevant plugin:
@@ -36,8 +40,8 @@ idea.max.intellisense.filesize=50000
 
 ## 3. Import the Batfish Maven project
 
-### Build on the command line first
-Ensure that `batfish_build_all` has run successfully on the command line before opening IntelliJ. This step is important to ensure that your system is properly configured and the project properly built, to prevent IntelliJ corrupting the project settings open import.
+### Compile first
+Ensure that you have compiled batfish before opening IntelliJ. This step is important to ensure that your system is properly configured and the project properly built, to prevent IntelliJ corrupting the project settings open import.
 
 ### Open the project in IntelliJ
 1. Open IntellJ and choose `Open` (from the main splash screen) or `File` > `Open` (from the IDE).
