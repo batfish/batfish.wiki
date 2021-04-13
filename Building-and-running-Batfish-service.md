@@ -22,27 +22,17 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
     - `git clone https://github.com/batfish/batfish.git`
     - `cd batfish`
 
-2. [Optional: if you intend to develop with Minesweeper only!] Installing z3
-
-    ##### macOS, ubuntu (18.04, 16.04, 14.04)
-    - `sudo tools/install_z3.sh`
-
-    ##### Windows (64-bit only)
-    - download https://github.com/batfish/z3/releases/download/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4/z3-2018-01-31-ad9d6482e3a4fc78165db3cc77ffa16aed2691d4-windows-x64.zip
-    - unpack
-    - put extracted `.dll` files into some directory in your `%PATH%`, e.g. `C:\Windows\System32`
-
-3. Compile batfish
+2. Compile batfish
     - `mvn -f projects/pom.xml package`
 
     For other things you can do with Maven, including `clean`, `install`, `generate-sources`, `verify`, etc., look at the Maven documentation.
 
-4. Run the batfish service
+3. Run the batfish service
     - `java -jar projects/allinone/target/allinone-bundle-*.jar -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
 
-5. Explore using Pybatfish
+4. Explore using Pybatfish
 
     Once the service is running, you can use [Pybatfish](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) to analyze your network.
 
