@@ -9,7 +9,7 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 **macOS:** Read [macOS notes](#macos-notes) first
 
 ### Prerequisites
-  - Java 8 JDK (untested with Java 9, and known incompatibilities with Java 10)
+  - Java 8/11 JDK (untested with Java 9/10)
   - maven (3.3.9+)
   - wget (Linux only)
   - unzip (Linux only)
