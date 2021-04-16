@@ -14,7 +14,6 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
   - wget (Linux only)
   - unzip (Linux only)
   - git
-  - binutils (strip for install_z3.sh)
 
 ### Installation steps
 
