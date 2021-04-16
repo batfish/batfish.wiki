@@ -11,8 +11,6 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 ### Prerequisites
   - Java 8/11 JDK (untested with Java 9/10)
   - maven (3.3.9+)
-  - wget (Linux only)
-  - unzip (Linux only)
   - git
 
 ### Installation steps
