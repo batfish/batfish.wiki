@@ -1,5 +1,4 @@
 # Notes for Batfish developers.
-![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/dev_notes?pixel&useReferer)
 - [Adding parsing for a new vendor](#adding-parsing-for-a-new-vendor)
 - [Adding new information to the datamodel for an existing vendor](#adding-new-information-to-the-datamodel-for-an-existing-vendor)
 - [Question architecture](#question-architecture)
