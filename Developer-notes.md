@@ -39,12 +39,14 @@ Compile the code so that the java files that are auto-generated (by Antlr) are g
 
 3. Assuming the grammar rule for parsing the MTU is mtu_if_stanza, create the following function in CiscoControlPlaneExtractor.java.
 
+```java
    @Override
    public void exitMtu_if_stanza(Mtu_if_stanzaContext ctx) {
        // 1. recover the necessary information from the context
        // 2. add it to vendor representation object
        // see other functions as example
    }
+```
 
 4. Extend the vendor-independent datamodel in package in org.batfish.datamodel to include the new information. The relevant file for our MTU example is Interface.java.
 
