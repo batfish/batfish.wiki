@@ -59,7 +59,7 @@ Compile the code so that the java files that are auto-generated (by Antlr) are g
 
 The high-level architecture of questions is as follows.
 
-What is called via pybtafish (bfq.<foo>) is a JSON template. See example templates inside the subfolders of [questions in the Batfish repository] (https://github.com/batfish/batfish/tree/master/questions).
+What is called via pybtafish (bfq.<foo>) is a JSON template. See example templates inside the subfolders of [questions in the Batfish repository](https://github.com/batfish/batfish/tree/master/questions).
 
 The template are wrappers around Java-level questions. They contain information on the underlying Java question and on parameters and types. Clients embed parameter values supplied by the user when they send the template to the service. The service creates a Java-level question with the relevant parameters and invokes it to get the answer.
 
