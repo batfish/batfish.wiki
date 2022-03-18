@@ -9,9 +9,9 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 **macOS:** Read [macOS notes](#macos-notes) first
 
 ### Prerequisites
-  - Java 8/11 JDK (untested with Java 9/10)
-  - maven (3.3.9+)
+  - Java 11 JDK
   - git
+  - [bazelisk](https://github.com/bazelbuild/bazelisk#installation)
 
 ### Installation steps
 
@@ -20,14 +20,26 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
     - `cd batfish`
 
 2. Compile batfish
-    - `mvn -f projects/pom.xml package`
-
-    For other things you can do with Maven, including `clean`, `install`, `generate-sources`, `verify`, etc., look at the Maven documentation.
+    - `bazel build //projects/allinone:allinone_main`
 
 3. Run the batfish service
-    - `java -jar projects/allinone/target/allinone-bundle-*.jar -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
+    - `./bazel-bin/projects/allinone/allinone_main -runclient false -coordinatorargs "-templatedirs questions" -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
+
+    If you wish to provide Java arguments, use the `--jvm_args` option:
+
+    To set the RAM:
+    ```
+    --jvm_flag=-Xmx2g
+    ```
+
+    To turn on assertions and enable a debugger to attach:
+    ```
+    --jvm_flag=-ea --jvm_flag=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009
+    ```
+
+    For more info, see the Bazel documentation.
 
 4. Explore using Pybatfish
 
@@ -47,10 +59,10 @@ Do the following before doing anything
 
 4. If you don't already have the Java 8 JDK installed, first install homebrew cask and then Java 8 using the following commands.
     - `brew tap homebrew/homebrew-cask`
-    - `brew install --cask homebrew/cask-versions/adoptopenjdk8`
+    - `brew install --cask homebrew/cask-versions/adoptopenjdk11`
 
-5. If you don't already have it, install Maven.
-    - `brew install maven`
+5. If you don't already have it, install Bazelisk.
+    - `brew install bazelisk`
 
 ***
 
