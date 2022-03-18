@@ -16,7 +16,7 @@ Install the following plugins by opening `Preferences` > `Plugins` > `Browse Rep
 Batfish uses the `google-java-format` plugin to format the code, so that all users end up with code the same style (in IntelliJ as well as in any other editors).
 
 ### Bazel
-You'll want the [`bazel`](https://plugins.jetbrains.com/plugin/8609-bazel) plugin in order to build.
+You'll need the [`bazel`](https://plugins.jetbrains.com/plugin/8609-bazel) plugin in order to build.
 
 ## 2. Raise the default IDE file size limits
 
