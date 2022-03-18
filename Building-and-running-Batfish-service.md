@@ -58,8 +58,8 @@ Do the following before doing anything
 3. Open a fresh terminal to ensure the utilities are correctly picked up.
 
 4. If you don't already have the Java 8 JDK installed, first install homebrew cask and then Java 8 using the following commands.
-    - `brew tap homebrew/homebrew-cask`
-    - `brew install --cask homebrew/cask-versions/adoptopenjdk11`
+    - `brew tap AdoptOpenJDK/openjdk `
+    - `brew install adoptopenjdk11`
 
 5. If you don't already have it, install Bazelisk.
     - `brew install bazelisk`
