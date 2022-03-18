@@ -40,10 +40,11 @@ idea.max.intellisense.filesize=50000
 
 ## 3. Import the Batfish Bazel project
 
-### Open the project in IntelliJ
 1. Open IntelliJ and choose `Import Bazel Project` (under `File`, or from the main splash screen).
 1. In the file dialog that results, choose the `batfish` directory that is the root of the cloned git repository.
 1. Just hit `Next` until you get to the main window; the default settings work fine.
+
+## 4. Go
 
 On opening, IntelliJ will run a `bazel sync` to learn the project structure and targets.
 
