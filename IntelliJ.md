@@ -47,6 +47,8 @@ idea.max.intellisense.filesize=50000
 
 On opening, IntelliJ will run a `bazel sync` to learn the project structure and targets.
 
+For synced files, IntelliJ's bazel plugin run unit tests, debug, add new Run Configurations, etc. in the usual way.
+
 For more information or advanced use cases, see the Bazel IntelliJ [documentation](https://ij.bazel.build/docs/bazel-plugin.html).
 
 ![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/intellij?pixel&useReferer)
