@@ -2,7 +2,6 @@
 - [Adding parsing for a new vendor](#adding-parsing-for-a-new-vendor)
 - [Adding new information to the datamodel for an existing vendor](#adding-new-information-to-the-datamodel-for-an-existing-vendor)
 - [Question architecture](#question-architecture)
-- [Tips for grammar developers](#tips-for-grammar-developers)
 
 ## Adding parsing for a new vendor
 
