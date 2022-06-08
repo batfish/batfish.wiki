@@ -1,19 +1,25 @@
-## :warning: This is a guide for Batfish developers :warning:
+# :warning: This is a guide for Batfish developers :warning:
 
 **If you are interested in trying out Batfish on your network, check out our [instructions for getting started](https://pybatfish.readthedocs.io/en/latest/getting_started.html) instead.**
 
+***
+
+# Overview
+
 Batfish runs as a service that can be accessed via RESTful APIs. A [Python client](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) comes bundled with the [suggested allinone Docker container](https://github.com/batfish/batfish#how-do-i-get-started) or can be [set up separately](https://github.com/batfish/pybatfish#how-do-i-get-started).
 
-**Cygwin:** Read [Cygwin notes](#cygwin-notes) first
+## Prerequisites
 
-**macOS:** Read [macOS notes](#macos-notes) first
+- Java 11 JDK
+- git
+- [bazelisk](https://github.com/bazelbuild/bazelisk#installation)
 
-### Prerequisites
-  - Java 11 JDK
-  - git
-  - [bazelisk](https://github.com/bazelbuild/bazelisk#installation)
+We provide OS-specific advice below.
 
-### Installation steps
+* `Cygwin`: Read [Cygwin notes](#cygwin-notes) first
+* `macOS`: Read [macOS notes](#macos-notes) first
+
+## Installation steps
 
 1. Check out the Batfish code
     - `git clone https://github.com/batfish/batfish.git`
@@ -45,9 +51,9 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 
     Once the service is running, you can use [Pybatfish](https://github.com/batfish/batfish/wiki/Batfish-clients#pybatfish) to analyze your network.
 
-***
+## Operation-system specific advice
 
-### macOS notes
+### macOS
 
 Do the following before doing anything
 
@@ -64,9 +70,7 @@ Do the following before doing anything
 5. If you don't already have it, install Bazelisk.
     - `brew install bazelisk`
 
-***
-
-### Cygwin notes
+### Cygwin
 
 Do the following before building Batfish
 
