@@ -1,4 +1,4 @@
-## :warning: This is a guide for Batfish developers. :warning:
+## :warning: This is a guide for Batfish developers :warning:
 
 **If you are interested in trying out Batfish on your network, check out our [instructions for getting started](https://pybatfish.readthedocs.io/en/latest/getting_started.html) instead.**
 
