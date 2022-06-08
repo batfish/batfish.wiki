@@ -26,6 +26,8 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
     - `./bazel-bin/projects/allinone/allinone_main -runclient false -coordinatorargs "-templatedirs questions" -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
 
     The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
+>Note: The `containers` folder won't be created until you create a snapshot via pybatfish.
+
 
     If you wish to provide Java arguments, use the `--jvm_args` option:
 
