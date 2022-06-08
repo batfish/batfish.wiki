@@ -15,19 +15,17 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 
 ### Installation steps
 
-1. Clone batfish
+1. Check out the Batfish code
     - `git clone https://github.com/batfish/batfish.git`
     - `cd batfish`
 
-2. Compile batfish
+2. Compile Batfish
     - `bazel build //projects/allinone:allinone_main`
 
-3. Run the batfish service
+3. Run the Batfish service
     - `./bazel-bin/projects/allinone/allinone_main -runclient false -coordinatorargs "-templatedirs questions" -runclient false -coordinatorargs "-templatedirs questions"` will start Batfish in service mode using the library of questions within the Batfish repository.
 
-    The service will create a folder called 'containers' where it stores the submitted network data and analysis output.
->Note: The `containers` folder won't be created until you create a snapshot via pybatfish.
-
+    Data stored by the service to analyze a network will be stored in a `containers` folder.
 
     If you wish to provide Java arguments, use the `--jvm_args` option:
 
@@ -77,5 +75,3 @@ Do the following before building Batfish
     Windows uses different line endings. To handle these differences gracefully, add the following lines to the [core] section of ~/.gitconfig (global settings) or .git/config (repository settings):
 
         autocrlf = false
-
-![Analytics](https://ga-beacon.appspot.com/UA-100596389-3/open-source/batfish/wiki/build?pixel&useReferer)
