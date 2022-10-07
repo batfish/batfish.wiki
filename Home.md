@@ -9,6 +9,5 @@ These Wiki pages provide information for users and developers of Batfish.
 
 * For developers
    - [Building Batfish](https://github.com/batfish/batfish/wiki/Building-and-running-Batfish-service)
-   - [IDE setup tips for Batfish](https://github.com/batfish/batfish/wiki/IDE-Setup-tips-for-Batfish)
-   - [IntelliJ IDE notes](https://github.com/batfish/batfish/wiki/IntelliJ)
+   - [IntelliJ setup for developers](https://github.com/batfish/batfish/wiki/IntelliJ-setup-for-developers)
    - [Developer notes](https://github.com/batfish/batfish/wiki/Developer-notes)
