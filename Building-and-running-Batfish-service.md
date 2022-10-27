@@ -16,8 +16,8 @@ Batfish runs as a service that can be accessed via RESTful APIs. A [Python clien
 
 We provide OS-specific advice below.
 
-* `Cygwin`: Read [Cygwin notes](#cygwin-notes) first
-* `macOS`: Read [macOS notes](#macos-notes) first
+* `Cygwin`: Read [Cygwin notes](#cygwin) first
+* `macOS`: Read [macOS notes](#macos) first
 
 ## Installation steps
 
