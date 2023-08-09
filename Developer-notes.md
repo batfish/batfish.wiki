@@ -2,6 +2,7 @@
 - [Adding parsing for a new vendor](#adding-parsing-for-a-new-vendor)
 - [Adding new information to the datamodel for an existing vendor](#adding-new-information-to-the-datamodel-for-an-existing-vendor)
 - [Question architecture](#question-architecture)
+- [Newer Developer Docs](https://github.com/batfish/batfish/tree/master/docs)
 
 ## Adding parsing for a new vendor
 
